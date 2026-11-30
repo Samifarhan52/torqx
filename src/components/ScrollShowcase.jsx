@@ -87,6 +87,10 @@ export default function ScrollShowcase({ onNavigate }) {
                 data-idx={idx}
                 className={`scroll-chapter-card ${idx === activeIdx ? 'is-active' : ''}`}
               >
+                <div className="scroll-chapter-mobile-media">
+                  <img src={ch.image} alt={ch.title} />
+                  <span className="scroll-chapter-mobile-num">{ch.num}</span>
+                </div>
                 <div className="scroll-chapter-top">
                   <span className="scroll-chapter-num">{ch.num}</span>
                   <span className="scroll-chapter-kicker">{ch.kicker}</span>

@@ -1466,25 +1466,92 @@ img {
   }
 }
 
+.scroll-chapter-mobile-media {
+  display: none;
+}
+
 @media (max-width: 960px) {
-  .scroll-showcase-grid,
-  .quote-layout {
+  .scroll-showcase-grid {
     grid-template-columns: 1fr;
   }
   .scroll-sticky-col {
-    position: static;
+    display: none;
   }
-  .scroll-media-stage {
-    height: 300px;
+  .scroll-chapter-mobile-media {
+    display: block;
+    position: relative;
+    height: 190px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .scroll-chapter-mobile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scroll-chapter-mobile-num {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+  .scroll-chapter-card {
+    padding: 18px;
+  }
+  .scroll-chapter-card.is-active {
+    transform: none;
+  }
+  .quote-layout {
+    position: relative;
+    display: block;
+    background: #f6f5f2;
   }
   .sketch-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-    min-height: 340px;
-    padding: 20px;
+    border-bottom: none;
+    min-height: 100%;
+    padding: 16px;
+    pointer-events: none;
+    justify-content: center;
+  }
+  .sketch-top-meta,
+  .sketch-footer-meta {
+    display: none;
+  }
+  .sketch-canvas-box {
+    opacity: 0.22;
+    padding: 0;
+  }
+  .sketch-stage {
+    max-width: 100%;
   }
   .quote-form-panel {
-    padding: 22px 18px;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.42);
+    padding: 24px 16px 30px;
+  }
+  .quote-form-panel .input-field,
+  .quote-form-panel .select-field,
+  .quote-form-panel .textarea-field,
+  .quote-form-panel .option-card,
+  .quote-form-panel .pill-btn {
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .quote-form-panel .option-card.selected {
+    background: rgba(254, 242, 242, 0.94);
+  }
+  .quote-form-panel .pill-btn.active {
+    background: var(--accent-primary);
   }
 }
 
@@ -1611,6 +1678,16 @@ img {
   }
   .nav-actions .btn-primary {
     display: none;
+  }
+  .btn-lg {
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .pill-btn {
+    font-size: 0.8rem;
+    padding: 7px 12px;
   }
 }
 
