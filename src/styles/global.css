@@ -824,25 +824,41 @@ img {
   margin-bottom: 18px;
 }
 
-/* Quote Page & 3s Sketch Canvas (Inspired by Screenshot 1) */
+/* Full-Bleed Quote Page & 3s Sketch Canvas */
+.quote-full-section {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .quote-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  min-height: calc(100dvh - 98px);
   background: #ffffff;
-  box-shadow: var(--shadow-card);
 }
 
 .sketch-panel {
   background: #f6f5f2;
   border-right: 1px solid var(--border-subtle);
-  padding: 28px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 540px;
+  min-height: calc(100dvh - 98px);
+}
+
+.quote-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 40px;
+  background: #ffffff;
+}
+
+.quote-form-panel {
+  width: 100%;
+  max-width: 540px;
+  background: transparent;
 }
 
 .sketch-top-meta,
@@ -965,11 +981,6 @@ img {
   to {
     transform: translateY(0%);
   }
-}
-
-.quote-form-panel {
-  padding: 34px 32px;
-  background: #ffffff;
 }
 
 /* Cards & Grids */
@@ -1510,6 +1521,7 @@ img {
   .quote-layout {
     position: relative;
     display: block;
+    min-height: calc(100dvh - 60px);
     background: #f6f5f2;
   }
   .sketch-panel {
@@ -1519,7 +1531,7 @@ img {
     border-right: none;
     border-bottom: none;
     min-height: 100%;
-    padding: 16px;
+    padding: 12px;
     pointer-events: none;
     justify-content: center;
   }
@@ -1528,30 +1540,26 @@ img {
     display: none;
   }
   .sketch-canvas-box {
-    opacity: 0.22;
+    opacity: 0.2;
     padding: 0;
   }
   .sketch-stage {
     max-width: 100%;
   }
-  .quote-form-panel {
+  .quote-form-wrap {
     position: relative;
     z-index: 2;
-    background: rgba(255, 255, 255, 0.42);
-    padding: 24px 16px 30px;
+    padding: 24px 16px 36px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .quote-form-panel {
+    max-width: 100%;
+    padding: 0;
   }
   .quote-form-panel .input-field,
   .quote-form-panel .select-field,
-  .quote-form-panel .textarea-field,
-  .quote-form-panel .option-card,
-  .quote-form-panel .pill-btn {
-    background: rgba(255, 255, 255, 0.88);
-  }
-  .quote-form-panel .option-card.selected {
-    background: rgba(254, 242, 242, 0.94);
-  }
-  .quote-form-panel .pill-btn.active {
-    background: var(--accent-primary);
+  .quote-form-panel .textarea-field {
+    background: rgba(255, 255, 255, 0.86);
   }
 }
 
