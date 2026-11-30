@@ -129,7 +129,16 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                   GET IN TOUCH • CAR &amp; BIKE BAY
                 </div>
                 <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)' }}>
-                  Book A Bay, Or Ask Us Anything About Your Ride.
+                  <span className="line-mask">
+                    <span className="line-mask-inner" style={{ animationDelay: '0.1s' }}>
+                      Book A Bay, Or Ask Us
+                    </span>
+                  </span>
+                  <span className="line-mask">
+                    <span className="line-mask-inner" style={{ animationDelay: '0.22s' }}>
+                      Anything About Your Ride.
+                    </span>
+                  </span>
                 </h1>
               </div>
 

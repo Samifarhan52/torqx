@@ -888,22 +888,82 @@ img {
   padding: 16px 0;
 }
 
-.sketch-svg {
+.sketch-stage {
+  position: relative;
   width: 100%;
-  max-width: 620px;
-  height: auto;
+  max-width: 640px;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
 }
 
-.sketch-paths path,
-.sketch-paths circle {
-  stroke-dasharray: 1500;
-  stroke-dashoffset: 1500;
-  animation: sketchDraw 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.sketch-layer-light,
+.sketch-layer-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
 }
 
-@keyframes sketchDraw {
+/* Pass 1: Faint pencil guide lines sweep left-to-right (0s -> 1.5s) */
+.sketch-layer-light {
+  filter: grayscale(1) contrast(1.65) brightness(1.32);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: sketchSweepOutline 1.55s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+}
+
+/* Pass 2: Full crisp ink, cross-hatching & technician reveal (0.9s -> 3.0s) */
+.sketch-layer-full {
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: sketchSweepDetail 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+@keyframes sketchSweepOutline {
+  0% {
+    opacity: 0.25;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 0.55;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes sketchSweepDetail {
+  0% {
+    opacity: 0.1;
+    clip-path: inset(0 100% 0 0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* Masked Line-by-Line Editorial Text Wipe */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.line-mask-inner {
+  display: block;
+  transform: translateY(115%);
+  animation: lineMaskRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lineMaskRise {
   to {
-    stroke-dashoffset: 0;
+    transform: translateY(0%);
   }
 }
 
