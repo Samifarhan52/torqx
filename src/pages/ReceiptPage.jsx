@@ -315,14 +315,16 @@ export default function ReceiptPage({ record, onNavigate }) {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 8,
                   paddingTop: 12,
                   borderTop: '2px solid #0f172a',
                   fontWeight: 700,
                 }}
               >
-                <span>Estimated Base Quote (Confirmed at Bay Inspection)</span>
-                <span style={{ fontSize: '1.15rem' }}>
-                  {record.estimatedTotal > 0 ? formatINR(record.estimatedTotal) : 'Custom Inspection'}
+                <span>Quote Status</span>
+                <span style={{ fontSize: '1rem', color: '#0284c7' }}>
+                  Confirmed After Vehicle Inspection
                 </span>
               </div>
             </>

@@ -84,9 +84,7 @@ export function formatAppointmentWhatsAppMessage(booking) {
     `*Exact Customer Requirements / Notes*`,
     booking.exactRequirements,
     ``,
-    booking.estimatedTotal > 0
-      ? `Estimated Starting Quote: ${formatINR(booking.estimatedTotal)} (Final quote after physical inspection)`
-      : `Quote: To be confirmed after inspection`,
+    `Quote: To be confirmed after inspection`,
   ]
     .filter(Boolean)
     .join('\n');

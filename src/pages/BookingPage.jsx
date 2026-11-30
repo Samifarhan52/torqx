@@ -12,7 +12,6 @@ import {
 import { SERVICES, WHATSAPP_DISPLAY } from '../data/torqxData';
 import {
   generateId,
-  formatINR,
   formatAppointmentWhatsAppMessage,
   buildWhatsAppUrl,
 } from '../utils/whatsapp';
@@ -64,11 +63,6 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
     );
   };
 
-  const estimatedTotal = SERVICES.filter((s) => selectedServices.includes(s.title)).reduce(
-    (sum, s) => sum + s.price,
-    0
-  );
-
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!customerName.trim() || !phone.trim() || !vehicleModel.trim() || !exactRequirements.trim()) {
@@ -98,7 +92,6 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
       exactRequirements: exactRequirements.trim(),
       date,
       timeSlot,
-      estimatedTotal,
     };
 
     const msg = formatAppointmentWhatsAppMessage(booking);
@@ -280,7 +273,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                     onClick={() => toggleService(srv.title)}
                   >
                     {active && <CheckCircle2 size={13} style={{ display: 'inline', marginRight: 6 }} />}
-                    {srv.title} ({formatINR(srv.price)})
+                    {srv.title}
                   </button>
                 );
               })}
@@ -392,17 +385,17 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
             }}
           >
             <div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                Estimated Base Package Total (Final inspected at bay)
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                Pricing &amp; Quote
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.35rem', fontWeight: 700 }}>
-                {estimatedTotal > 0 ? formatINR(estimatedTotal) : 'Custom Quote'}
+              <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>
+                Confirmed after inspection on WhatsApp
               </div>
             </div>
 
             <button type="submit" className="btn btn-whatsapp btn-lg">
               <MessageCircle size={19} />
-              <span>Confirm Booking, Generate Receipt &amp; Send to WhatsApp</span>
+              <span>Confirm &amp; Send on WhatsApp</span>
             </button>
           </div>
         </form>
