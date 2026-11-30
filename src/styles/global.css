@@ -374,10 +374,10 @@ img {
 /* Cinematic Full-Bleed Hero Video + 3-Second Flip Stage */
 .hero-section {
   position: relative;
-  min-height: calc(100dvh - 104px);
+  min-height: 76dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1059,10 +1059,13 @@ img {
 
 @media (max-width: 860px) {
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
   .section {
-    padding: 48px 0;
+    padding: 42px 0;
+  }
+  .section-header {
+    margin-bottom: 24px;
   }
   .nav-links {
     display: none;
@@ -1073,8 +1076,8 @@ img {
   .mobile-nav-drawer {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    gap: 8px;
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--border-subtle);
     background: #0a0e16;
   }
@@ -1090,18 +1093,30 @@ img {
     min-height: auto;
   }
   .hero-main-wrap {
-    padding: 36px 0 28px;
+    padding: 34px 0 38px;
+  }
+  .hero-live-pill {
+    font-size: 0.66rem;
+    padding: 5px 11px;
+    margin-bottom: 14px;
   }
   .flip-stage {
     min-height: auto;
   }
   .hero-title {
-    font-size: clamp(2.1rem, 9vw, 3.2rem);
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    margin-bottom: 12px;
+  }
+  .hero-desc {
+    font-size: 0.96rem;
+    margin-bottom: 18px;
+  }
+  .flip-controls {
+    margin-bottom: 20px;
   }
   .hero-cta-row .btn {
     width: 100%;
   }
-  .hero-hud-grid,
   .grid-3,
   .grid-4,
   .grid-2,
@@ -1109,10 +1124,11 @@ img {
   .option-cards,
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .hero-hud-cell {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  .card-body {
+    padding: 18px;
+    gap: 10px;
   }
   .search-input-wrap {
     min-width: 0;
@@ -1127,7 +1143,7 @@ img {
     padding: 18px;
   }
   .footer {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
   .floating-wa {
     right: 14px;
@@ -1153,13 +1169,10 @@ img {
     letter-spacing: 0.1em;
   }
   .nav-actions {
-    gap: 6px;
-  }
-  .nav-actions .btn-primary span {
-    display: none;
+    gap: 8px;
   }
   .nav-actions .btn-primary {
-    padding: 8px 10px;
+    display: none;
   }
   .eyebrow {
     white-space: normal;

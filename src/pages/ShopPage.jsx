@@ -3,7 +3,7 @@ import { Search, Plus, ShoppingCart, Check } from 'lucide-react';
 import { STOCK_ITEMS } from '../data/torqxData';
 import { formatINR } from '../utils/whatsapp';
 
-const FILTERS = ['All', '4-Wheeler', '2-Wheeler', 'Tools & Care'];
+const FILTERS = ['All', 'Car (4-Wheeler)', 'Bike (2-Wheeler)', 'Tools & Care'];
 
 export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
   const [vehicleFilter, setVehicleFilter] = useState('All');

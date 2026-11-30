@@ -3,7 +3,7 @@ import { CheckCircle2, CalendarCheck, ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/torqxData';
 import { formatINR } from '../utils/whatsapp';
 
-const CATEGORIES = ['All', '4-Wheeler', '2-Wheeler', 'Dismantle & Fixing', 'Coatings & Care'];
+const CATEGORIES = ['All', 'Car (4-Wheeler)', 'Bike (2-Wheeler)', 'Dismantle & Fixing', 'Coatings & Care'];
 
 export default function ServicesPage({ onBookService, onNavigate }) {
   const [activeCat, setActiveCat] = useState('All');
