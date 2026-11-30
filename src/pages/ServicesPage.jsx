@@ -18,7 +18,6 @@ export default function ServicesPage({ onBookService, onNavigate }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">4-WHEELER • 2-WHEELER • DISMANTLE &amp; FIXING</span>
             <h1 className="section-title">Torqx Studio Services</h1>
             <p className="section-sub">
               Every service supports studio drop-off or doorstep pickup. When booking, tell us if

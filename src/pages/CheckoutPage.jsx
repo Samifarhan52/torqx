@@ -4,12 +4,12 @@ import {
   Truck,
   Building2,
   Wrench,
-  MessageCircle,
   AlertCircle,
   Plus,
   Minus,
   Trash2,
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { WHATSAPP_DISPLAY } from '../data/torqxData';
 import {
   formatINR,
@@ -131,7 +131,6 @@ export default function CheckoutPage({
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">ORDER CONFIRMATION &amp; RECEIPT</span>
             <h1 className="section-title">Checkout &amp; WhatsApp Dispatch</h1>
             <p className="section-sub">
               Complete your details below to generate your official Torqx Receipt and submit the
@@ -290,8 +289,8 @@ export default function CheckoutPage({
             </div>
 
             <button type="submit" className="btn btn-whatsapp btn-lg">
-              <MessageCircle size={19} />
-              <span>Place Order, Generate Receipt &amp; Send to WhatsApp</span>
+              <WhatsAppIcon size={19} />
+              <span>Place Order &amp; Send on WhatsApp</span>
             </button>
           </form>
 

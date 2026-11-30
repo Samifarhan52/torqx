@@ -6,8 +6,8 @@ import {
   CheckCircle2,
   ChevronDown,
   CalendarCheck,
-  MessageCircle,
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { OUTLET_INFO, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/torqxData';
 
 export default function OutletPage({ onNavigate }) {
@@ -18,7 +18,6 @@ export default function OutletPage({ onNavigate }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">LOCATE OUR FLAGSHIP STUDIO</span>
             <h1 className="section-title">{OUTLET_INFO.city}</h1>
             <p className="section-sub">
               Dedicated 4-Wheeler PPF Clean-Room, Car Dismantle &amp; Refixing Rack, 2-Wheeler
@@ -98,7 +97,7 @@ export default function OutletPage({ onNavigate }) {
                 rel="noreferrer"
                 className="btn btn-whatsapp"
               >
-                <MessageCircle size={16} />
+                <WhatsAppIcon size={17} />
                 <span>WhatsApp Location Pin</span>
               </a>
             </div>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Receipt, CalendarCheck, ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
+import { Receipt, CalendarCheck, ShoppingBag, ArrowRight } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
   formatINR,
   formatOrderWhatsAppMessage,
@@ -13,7 +14,6 @@ export default function OrdersPage({ records, onViewReceipt, onNavigate }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">HISTORY &amp; RECEIPTS</span>
             <h1 className="section-title">My Orders &amp; Appointment Receipts</h1>
             <p className="section-sub">
               Access any confirmed Torqx stock order or vehicle appointment receipt, print a PDF
@@ -74,9 +74,9 @@ export default function OrdersPage({ records, onViewReceipt, onNavigate }) {
                   style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span className="eyebrow" style={{ marginBottom: 0 }}>
-                      {isOrder ? <ShoppingBag size={12} /> : <CalendarCheck size={12} />}
-                      {isOrder ? 'STOCK ORDER' : 'APPOINTMENT'}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, color: '#0284c7', textTransform: 'uppercase' }}>
+                      {isOrder ? <ShoppingBag size={13} /> : <CalendarCheck size={13} />}
+                      {isOrder ? 'Stock Order' : 'Appointment'}
                     </span>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                       {rec.id}
@@ -120,7 +120,7 @@ export default function OrdersPage({ records, onViewReceipt, onNavigate }) {
                       <ArrowRight size={14} />
                     </button>
                     <a href={waUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
-                      <MessageCircle size={14} />
+                      <WhatsAppIcon size={14} />
                       <span>Send to WhatsApp</span>
                     </a>
                   </div>

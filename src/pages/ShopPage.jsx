@@ -35,7 +35,6 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">CAR &amp; BIKE PPF STOCK HUB</span>
             <h1 className="section-title">Torqx Products &amp; Available Stock</h1>
             <p className="section-sub">
               Tap your vehicle type below to see exactly what PPF rolls, bike kits, bumper fixing
@@ -109,7 +108,7 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
                       }}
                     >
                       <span style={{ color: '#16a34a', fontWeight: 700 }}>
-                        ● {item.stockCount || item.stock}
+                        {item.stockCount || item.stock}
                       </span>
                       <span style={{ color: 'var(--text-muted)' }}>{item.sku}</span>
                     </div>

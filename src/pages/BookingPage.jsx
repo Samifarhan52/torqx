@@ -6,9 +6,9 @@ import {
   Bike,
   Wrench,
   CheckCircle2,
-  MessageCircle,
   AlertCircle,
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { SERVICES, WHATSAPP_DISPLAY } from '../data/torqxData';
 import {
   generateId,
@@ -104,7 +104,6 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">STUDIO DROP-OFF OR DOORSTEP PICKUP</span>
             <h1 className="section-title">Book Your Torqx Appointment</h1>
             <p className="section-sub">
               Tell us exactly what your 4-wheeler or 2-wheeler needs, whether you will bring it or
@@ -394,7 +393,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
             </div>
 
             <button type="submit" className="btn btn-whatsapp btn-lg">
-              <MessageCircle size={19} />
+              <WhatsAppIcon size={19} />
               <span>Confirm &amp; Send on WhatsApp</span>
             </button>
           </div>

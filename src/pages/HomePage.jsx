@@ -8,13 +8,13 @@ import {
   CheckCircle2,
   Star,
   Plus,
-  MessageCircle,
   ChevronDown,
   Car,
   Bike,
   Package,
 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
   SERVICES,
   STOCK_ITEMS,
@@ -41,7 +41,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
       <section className="section" style={{ paddingBottom: 32 }}>
         <div className="container">
           <div style={{ marginBottom: 24 }}>
-            <span className="eyebrow">START HERE • SIMPLE &amp; FAST</span>
             <h2 className="section-title">What Can We Help You With Today?</h2>
             <p className="section-sub">
               Choose whether you want us to service your car/bike or you want to buy PPF rolls and
@@ -58,17 +57,14 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                 background: 'linear-gradient(145deg, #f0f9ff, #ffffff)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
                 <div className="trust-icon">
                   <CalendarCheck size={20} />
                 </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#0284c7', fontWeight: 700 }}>
-                  OPTION 01 • VEHICLE SERVICE
-                </span>
+                <h3 className="card-title" style={{ fontSize: '1.55rem' }}>
+                  Book Car or Bike Service
+                </h3>
               </div>
-              <h3 className="card-title" style={{ fontSize: '1.55rem', marginBottom: 8 }}>
-                Book Car or Bike Service
-              </h3>
               <p className="card-desc" style={{ marginBottom: 16 }}>
                 Need PPF scratch armor, bumper dismantling, or fixing loose trims? Bring your vehicle
                 or book doorstep pickup—and tell us if it is already opened or needs dismantling.
@@ -85,17 +81,14 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
             </div>
 
             <div className="card" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
                 <div className="trust-icon">
                   <ShoppingBag size={20} />
                 </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#0284c7', fontWeight: 700 }}>
-                  OPTION 02 • BUY SUPPLIES
-                </span>
+                <h3 className="card-title" style={{ fontSize: '1.55rem' }}>
+                  Buy Car &amp; Bike PPF Stock
+                </h3>
               </div>
-              <h3 className="card-title" style={{ fontSize: '1.55rem', marginBottom: 8 }}>
-                Buy Car &amp; Bike PPF Stock
-              </h3>
               <p className="card-desc" style={{ marginBottom: 16 }}>
                 Want to buy PPF rolls, bike tank kits, bumper clips, pry tools, or care sprays?
                 Identify what your vehicle needs below, add to cart, and get your receipt instantly.
@@ -126,7 +119,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="eyebrow">FIND WHAT YOUR VEHICLE NEEDS</span>
               <h2 className="section-title">Available Stock for Your Car or Bike</h2>
               <p className="section-sub">
                 Select your vehicle type below to clearly see what products are in stock and what
@@ -187,7 +179,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                     }}
                   >
                     <span style={{ color: '#16a34a', fontWeight: 700 }}>
-                      ● {item.stockCount || item.stock}
+                      {item.stockCount || item.stock}
                     </span>
                     <span style={{ color: 'var(--text-muted)' }}>{item.sku}</span>
                   </div>
@@ -228,7 +220,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="eyebrow">HOW IT WORKS</span>
               <h2 className="section-title">Easy 3-Step Process</h2>
               <p className="section-sub">
                 Clear and transparent from booking to completion.
@@ -239,20 +230,20 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
           <div className="grid-3">
             {[
               {
-                step: 'STEP 01',
+                step: 'Step 1',
                 icon: <Truck size={20} color="#0284c7" />,
                 title: 'Tell Us Your Exact Need',
                 desc: 'Pick Car or Bike, choose studio drop-off or home pickup, and tell us if panels are already opened or need dismantling.',
               },
               {
-                step: 'STEP 02',
+                step: 'Step 2',
                 icon: <Wrench size={20} color="#0284c7" />,
                 title: 'Precision PPF & Clean Refixing',
                 desc: 'Our technicians install self-healing PPF in a dust-free bay, replace broken clips if needed, and fix everything back tightly.',
               },
               {
-                step: 'STEP 03',
-                icon: <MessageCircle size={20} color="#16a34a" />,
+                step: 'Step 3',
+                icon: <WhatsAppIcon size={20} color="#16a34a" />,
                 title: 'Official Receipt & WhatsApp Updates',
                 desc: `Every booking or product order creates a printable receipt immediately and sends details straight to WhatsApp ${WHATSAPP_DISPLAY}.`,
               },
@@ -288,7 +279,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="eyebrow">OUR SERVICES</span>
               <h2 className="section-title">Popular Car &amp; Bike Services</h2>
               <p className="section-sub">
                 Clear packages for paint protection, car dismantling &amp; fixing, and ceramic shine.
@@ -355,7 +345,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="eyebrow">CUSTOMER TRUST &amp; ANSWERS</span>
               <h2 className="section-title">What Customers Say &amp; Quick FAQs</h2>
             </div>
             <a
@@ -364,7 +353,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
               rel="noreferrer"
               className="btn btn-whatsapp"
             >
-              <MessageCircle size={16} />
+              <WhatsAppIcon size={17} />
               <span>Chat on WhatsApp</span>
             </a>
           </div>

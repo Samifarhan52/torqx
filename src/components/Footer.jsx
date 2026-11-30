@@ -1,5 +1,6 @@
 import React from 'react';
-import { MapPin, Phone, Clock, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { STUDIO_ADDRESS, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/torqxData';
 
 export default function Footer({ onNavigate }) {
@@ -83,7 +84,7 @@ export default function Footer({ onNavigate }) {
                 className="btn btn-whatsapp btn-sm"
                 style={{ marginTop: 6, width: 'fit-content' }}
               >
-                <MessageCircle size={15} />
+                <WhatsAppIcon size={16} />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>

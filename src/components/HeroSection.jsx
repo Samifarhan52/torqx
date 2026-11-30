@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  CalendarCheck,
-  PackageCheck,
-  Play,
-  Pause,
-} from 'lucide-react';
+import { ArrowRight, CalendarCheck, PackageCheck } from 'lucide-react';
 import { HERO_FLIP_SLIDES } from '../data/torqxData';
 
 export default function HeroSection({ onNavigate }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Flip content every 3 seconds
+  // Flip content automatically every 3 seconds
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -54,16 +48,10 @@ export default function HeroSection({ onNavigate }) {
       </div>
 
       <div className="hero-scrim" />
-      <div className="hero-grid-overlay" />
 
       <div className="hero-main-wrap">
         <div className="container">
           <div className="hero-editorial-box">
-            <div className="hero-live-pill">
-              <span className="live-dot" />
-              <span>CAR &amp; BIKE PPF • DISMANTLE &amp; FIXING • PARTS STORE</span>
-            </div>
-
             {/* 3-Second Flipping Content Stage */}
             <div
               className="flip-stage"
@@ -81,11 +69,7 @@ export default function HeroSection({ onNavigate }) {
             </div>
 
             <div className="flip-controls">
-              <div className="flip-progress-track" title="Changes every 3 seconds">
-                {!isPaused && <div key={`bar-${slideIndex}`} className="flip-progress-fill" />}
-              </div>
-
-              <div className="flip-dots" role="tablist" aria-label="Hero Highlights">
+              <div className="flip-dots" role="tablist" aria-label="Featured Highlights">
                 {HERO_FLIP_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.kicker}
@@ -96,16 +80,6 @@ export default function HeroSection({ onNavigate }) {
                   />
                 ))}
               </div>
-
-              <button
-                type="button"
-                className="btn btn-hero-ghost btn-sm"
-                style={{ padding: '4px 10px', fontSize: '0.74rem' }}
-                onClick={() => setIsPaused((p) => !p)}
-              >
-                {isPaused ? <Play size={12} /> : <Pause size={12} />}
-                <span>{isPaused ? 'Resume' : '3s Flip'}</span>
-              </button>
             </div>
 
             <div className="hero-cta-row">

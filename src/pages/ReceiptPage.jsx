@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import {
   CheckCircle2,
   Printer,
-  MessageCircle,
   Copy,
   Check,
   ArrowLeft,
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { STUDIO_ADDRESS, WHATSAPP_DISPLAY } from '../data/torqxData';
 import {
   formatINR,
@@ -80,7 +80,7 @@ export default function ReceiptPage({ record, onNavigate }) {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <a href={waUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
-              <MessageCircle size={17} />
+              <WhatsAppIcon size={17} />
               <span>Send on WhatsApp ({WHATSAPP_DISPLAY})</span>
             </a>
             <button type="button" className="btn btn-secondary" onClick={() => window.print()}>

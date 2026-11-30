@@ -6,8 +6,8 @@ import {
   MapPin,
   Menu,
   X,
-  MessageCircle,
 } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/torqxData';
 
 const NAV_ITEMS = [
@@ -49,7 +49,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               className="topbar-item"
               style={{ color: '#4ade80', fontWeight: 600 }}
             >
-              <MessageCircle size={13} />
+              <WhatsAppIcon size={14} />
               WhatsApp Direct ({WHATSAPP_DISPLAY})
             </a>
           </div>
