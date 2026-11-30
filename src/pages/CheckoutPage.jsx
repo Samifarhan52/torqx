@@ -157,9 +157,9 @@ export default function CheckoutPage({
             {error && (
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.14)',
-                  border: '1px solid rgba(239, 68, 68, 0.4)',
-                  color: '#fecaca',
+                  background: '#fef2f2',
+                  border: '1px solid #fca5a5',
+                  color: '#991b1b',
                   padding: '10px 14px',
                   borderRadius: 'var(--radius-sm)',
                   display: 'flex',

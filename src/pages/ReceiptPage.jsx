@@ -71,7 +71,7 @@ export default function ReceiptPage({ record, onNavigate }) {
               <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
                 {isOrder ? 'Order Confirmed & Receipt Generated!' : 'Appointment Confirmed & Receipt Generated!'}
               </h1>
-              <p style={{ fontSize: '0.88rem', color: '#cbd5e1' }}>
+              <p style={{ fontSize: '0.88rem', color: '#334155' }}>
                 Receipt <strong>{record.id}</strong> is saved. Send it directly to Torqx WhatsApp{' '}
                 <strong>{WHATSAPP_DISPLAY}</strong> below.
               </p>

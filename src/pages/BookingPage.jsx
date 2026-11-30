@@ -137,9 +137,9 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
           {error && (
             <div
               style={{
-                background: 'rgba(239, 68, 68, 0.14)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
-                color: '#fecaca',
+                background: '#fef2f2',
+                border: '1px solid #fca5a5',
+                color: '#991b1b',
                 padding: '12px 16px',
                 borderRadius: 'var(--radius-sm)',
                 display: 'flex',

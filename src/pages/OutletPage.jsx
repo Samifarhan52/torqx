@@ -74,12 +74,12 @@ export default function OutletPage({ onNavigate }) {
                   <span
                     key={zone}
                     style={{
-                      background: 'rgba(255,255,255,0.05)',
+                      background: '#f1f5f9',
                       border: '1px solid var(--border-subtle)',
                       padding: '5px 11px',
                       borderRadius: 999,
                       fontSize: '0.8rem',
-                      color: '#cbd5e1',
+                      color: '#334155',
                     }}
                   >
                     {zone}
@@ -150,7 +150,7 @@ export default function OutletPage({ onNavigate }) {
                   style={{
                     border: '1px solid var(--border-subtle)',
                     borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(255,255,255,0.02)',
+                    background: '#f8fafc',
                   }}
                 >
                   <button

@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
-import { Search, Plus, ShoppingCart, Check } from 'lucide-react';
+import { Search, Plus, ShoppingCart, Check, Car, Bike, Package } from 'lucide-react';
 import { STOCK_ITEMS } from '../data/torqxData';
 import { formatINR } from '../utils/whatsapp';
 
-const FILTERS = ['All', 'Car (4-Wheeler)', 'Bike (2-Wheeler)', 'Tools & Care'];
+const FILTERS = [
+  { id: 'All', label: 'All Stock', icon: null },
+  { id: 'Car (4-Wheeler)', label: 'For Car / SUV', icon: Car },
+  { id: 'Bike (2-Wheeler)', label: 'For Bike / Scooter', icon: Bike },
+  { id: 'Tools & Care', label: 'Tools & Care', icon: Package },
+];
 
 export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
   const [vehicleFilter, setVehicleFilter] = useState('All');
@@ -17,6 +22,7 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
       !q ||
       item.name.toLowerCase().includes(q) ||
       item.category.toLowerCase().includes(q) ||
+      (item.neededFor && item.neededFor.toLowerCase().includes(q)) ||
       item.sku.toLowerCase().includes(q) ||
       item.desc.toLowerCase().includes(q);
     return matchesVehicle && matchesQuery;
@@ -29,12 +35,11 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow">COMPLETE 4W &amp; 2W PPF INVENTORY</span>
-            <h1 className="section-title">Torqx Stock Store</h1>
+            <span className="eyebrow">CAR &amp; BIKE PPF STOCK HUB</span>
+            <h1 className="section-title">Torqx Products &amp; Available Stock</h1>
             <p className="section-sub">
-              Every roll, pre-cut kit, dismantle clip box, pry tool, squeegee &amp; chemical needed
-              for 4-wheeler and 2-wheeler PPF and fixing jobs. Add to cart for instant receipt &amp;
-              WhatsApp order confirmation.
+              Tap your vehicle type below to see exactly what PPF rolls, bike kits, bumper fixing
+              clips, and tools are in stock and what each item is used for.
             </p>
           </div>
           <button type="button" className="btn btn-secondary" onClick={onOpenCart}>
@@ -45,16 +50,24 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
 
         <div className="filter-bar">
           <div className="pill-group">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                className={`pill-btn ${vehicleFilter === f ? 'active' : ''}`}
-                onClick={() => setVehicleFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
+            {FILTERS.map((f) => {
+              const Icon = f.icon;
+              const count =
+                f.id === 'All'
+                  ? STOCK_ITEMS.length
+                  : STOCK_ITEMS.filter((i) => i.vehicleType === f.id).length;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`pill-btn ${vehicleFilter === f.id ? 'active' : ''}`}
+                  onClick={() => setVehicleFilter(f.id)}
+                >
+                  {Icon && <Icon size={14} style={{ display: 'inline', marginRight: 6 }} />}
+                  {f.label} ({count})
+                </button>
+              );
+            })}
           </div>
 
           <div className="search-input-wrap">
@@ -62,7 +75,7 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
             <input
               type="text"
               className="input-field"
-              placeholder="Search PPF rolls, clips, 2W kits..."
+              placeholder="Search car PPF, bike kit, bumper clips..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -70,15 +83,7 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
         </div>
 
         {filtered.length === 0 ? (
-          <div
-            style={{
-              textAlign: 'center',
-              padding: 48,
-              background: 'var(--bg-card)',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
+          <div className="card" style={{ textAlign: 'center', padding: 48 }}>
             No matching stock items found. Clear your search filter to see all {STOCK_ITEMS.length}{' '}
             products.
           </div>
@@ -103,21 +108,28 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
                         fontFamily: 'var(--font-mono)',
                       }}
                     >
-                      <span style={{ color: 'var(--accent-primary)' }}>{item.sku}</span>
-                      <span style={{ color: '#22c55e' }}>{item.stock}</span>
+                      <span style={{ color: '#16a34a', fontWeight: 700 }}>
+                        ● {item.stockCount || item.stock}
+                      </span>
+                      <span style={{ color: 'var(--text-muted)' }}>{item.sku}</span>
                     </div>
 
-                    <h2 className="card-title" style={{ fontSize: '1.05rem' }}>
+                    <h2 className="card-title" style={{ fontSize: '1.22rem' }}>
                       {item.name}
                     </h2>
-                    <div style={{ fontSize: '0.8rem', color: '#cbd5e1', fontWeight: 500 }}>
+
+                    {item.neededFor && (
+                      <div className="needed-badge">{item.neededFor}</div>
+                    )}
+
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                       Pack: {item.unit}
                     </div>
                     <p className="card-desc" style={{ fontSize: '0.86rem' }}>
                       {item.desc}
                     </p>
 
-                    <div className="price-row" style={{ marginTop: 'auto', paddingTop: 12 }}>
+                    <div className="price-row">
                       <div>
                         <span className="price-tag">{formatINR(item.price)}</span>
                         <span className="price-strike">{formatINR(item.mrp)}</span>

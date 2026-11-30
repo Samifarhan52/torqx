@@ -99,7 +99,7 @@ export default function HeroSection({ onNavigate }) {
 
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-hero-ghost btn-sm"
                 style={{ padding: '4px 10px', fontSize: '0.74rem' }}
                 onClick={() => setIsPaused((p) => !p)}
               >
@@ -120,7 +120,7 @@ export default function HeroSection({ onNavigate }) {
               </button>
               <button
                 type="button"
-                className="btn btn-secondary btn-lg"
+                className="btn btn-hero-ghost btn-lg"
                 onClick={() => handleAction(currentSlide.secondaryCta)}
               >
                 <PackageCheck size={18} />

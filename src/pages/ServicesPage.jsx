@@ -58,7 +58,7 @@ export default function ServicesPage({ onBookService, onNavigate }) {
                 <span className="card-tag">{srv.tag}</span>
               </div>
               <div className="card-body">
-                <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)' }}>
+                <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#0284c7', fontWeight: 600 }}>
                   {srv.category} • Est. {srv.duration}
                 </div>
                 <h2 className="card-title">{srv.title}</h2>
@@ -67,9 +67,9 @@ export default function ServicesPage({ onBookService, onNavigate }) {
                   {srv.highlights.map((h) => (
                     <li
                       key={h}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: '#cbd5e1' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: '#334155' }}
                     >
-                      <CheckCircle2 size={14} color="#22c55e" style={{ flexShrink: 0 }} />
+                      <CheckCircle2 size={14} color="#16a34a" style={{ flexShrink: 0 }} />
                       <span>{h}</span>
                     </li>
                   ))}

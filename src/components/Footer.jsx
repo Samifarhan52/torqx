@@ -11,51 +11,59 @@ export default function Footer({ onNavigate }) {
             <div className="brand-logo" style={{ marginBottom: 14 }}>
               <div className="brand-mark">TX</div>
               <div className="brand-text-wrap">
-                <span className="brand-name">TORQX</span>
-                <span className="brand-tag">PPF • Dismantle • Stock</span>
+                <span className="brand-name" style={{ color: '#ffffff' }}>TORQX</span>
+                <span className="brand-tag" style={{ color: '#38bdf8' }}>PPF • Dismantle • Stock</span>
               </div>
             </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: 320 }}>
-              Precision 4-Wheeler &amp; 2-Wheeler Paint Protection Film studio, mechanical car
-              dismantle &amp; fixing bay, doorstep vehicle pickup, and complete PPF stock supplier.
+            <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: 320 }}>
+              Car &amp; Bike Paint Protection Film (PPF) studio, car dismantle &amp; fixing bay,
+              doorstep pickup, and complete PPF &amp; parts stock store.
             </p>
           </div>
 
           <div>
-            <h4 style={{ fontFamily: 'var(--font-display)', marginBottom: 12 }}>Explore</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              <button type="button" className="nav-link" style={{ textAlign: 'left', padding: '4px 0' }} onClick={() => onNavigate('services')}>
-                4W &amp; 2W PPF Services
-              </button>
-              <button type="button" className="nav-link" style={{ textAlign: 'left', padding: '4px 0' }} onClick={() => onNavigate('shop')}>
-                Shop PPF &amp; Fixing Stock
-              </button>
-              <button type="button" className="nav-link" style={{ textAlign: 'left', padding: '4px 0' }} onClick={() => onNavigate('book')}>
-                Book Studio / Pickup Slot
-              </button>
-              <button type="button" className="nav-link" style={{ textAlign: 'left', padding: '4px 0' }} onClick={() => onNavigate('outlet')}>
-                Locate Our Studio
-              </button>
-              <button type="button" className="nav-link" style={{ textAlign: 'left', padding: '4px 0' }} onClick={() => onNavigate('orders')}>
-                Order &amp; Booking Receipts
-              </button>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 12, fontSize: '1.2rem' }}>
+              Quick Links
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.9rem' }}>
+              {[
+                { id: 'services', label: 'Car & Bike Services' },
+                { id: 'shop', label: 'Shop PPF & Fixing Stock' },
+                { id: 'book', label: 'Book Studio / Pickup Slot' },
+                { id: 'outlet', label: 'Studio & Pickup Info' },
+                { id: 'orders', label: 'Order & Booking Receipts' },
+              ].map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  className="nav-link"
+                  style={{ textAlign: 'left', padding: '4px 0', color: '#cbd5e1' }}
+                  onClick={() => onNavigate(link.id)}
+                >
+                  {link.label}
+                </button>
+              ))}
             </div>
           </div>
 
           <div>
-            <h4 style={{ fontFamily: 'var(--font-display)', marginBottom: 12 }}>Specialties</h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              <li>8-Mil Gloss &amp; Stealth PPF</li>
-              <li>Car Dismantle &amp; Torque Refix</li>
-              <li>Superbike &amp; Scooter PPF</li>
-              <li>Already-Opened Vehicle Wraps</li>
-              <li>Doorstep Pickup &amp; Drop</li>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 12, fontSize: '1.2rem' }}>
+              What We Do
+            </h4>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, color: '#cbd5e1', fontSize: '0.9rem' }}>
+              <li>Car Full Body Gloss &amp; Matte PPF</li>
+              <li>Car Dismantle &amp; Clean Refixing</li>
+              <li>Bike &amp; Scooter Tank / Fairing PPF</li>
+              <li>Already-Opened Vehicle Wrapping</li>
+              <li>Doorstep Pickup &amp; Delivery</li>
             </ul>
           </div>
 
           <div>
-            <h4 style={{ fontFamily: 'var(--font-display)', marginBottom: 12 }}>Studio &amp; WhatsApp Desk</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 12, fontSize: '1.2rem' }}>
+              WhatsApp &amp; Studio Desk
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, color: '#cbd5e1', fontSize: '0.88rem' }}>
               <div style={{ display: 'flex', gap: 8 }}>
                 <MapPin size={16} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{STUDIO_ADDRESS}</span>
@@ -84,17 +92,17 @@ export default function Footer({ onNavigate }) {
 
         <div
           style={{
-            borderTop: '1px solid var(--border-subtle)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
             paddingTop: 20,
             display: 'flex',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: 12,
-            color: 'var(--text-muted)',
+            color: '#94a3b8',
             fontSize: '0.82rem',
           }}
         >
-          <span>© {new Date().getFullYear()} TORQX Automotive Detailing &amp; PPF Hub. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} TORQX Automotive Studio. All rights reserved.</span>
           <span>Orders &amp; Appointments Dispatch: {WHATSAPP_DISPLAY}</span>
         </div>
       </div>

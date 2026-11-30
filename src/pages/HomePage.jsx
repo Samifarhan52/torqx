@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
@@ -10,6 +10,9 @@ import {
   Plus,
   MessageCircle,
   ChevronDown,
+  Car,
+  Bike,
+  Package,
 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import {
@@ -22,23 +25,27 @@ import {
 import { formatINR } from '../utils/whatsapp';
 
 export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
-  const [openFaq, setOpenFaq] = React.useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [stockTab, setStockTab] = useState('Car (4-Wheeler)');
+
   const featuredServices = SERVICES.slice(0, 3);
-  const featuredStock = STOCK_ITEMS.slice(0, 4);
+  const filteredHomeStock = STOCK_ITEMS.filter(
+    (item) => item.vehicleType === stockTab
+  ).slice(0, 4);
 
   return (
     <div>
       <HeroSection onNavigate={onNavigate} />
 
-      {/* 1. Simple "What Would You Like To Do?" Customer Guide */}
+      {/* 1. Simple "What Can We Help You With?" Customer Guide */}
       <section className="section" style={{ paddingBottom: 32 }}>
         <div className="container">
-          <div style={{ marginBottom: 26 }}>
+          <div style={{ marginBottom: 24 }}>
             <span className="eyebrow">START HERE • SIMPLE &amp; FAST</span>
             <h2 className="section-title">What Can We Help You With Today?</h2>
             <p className="section-sub">
-              Pick one of the two options below—whether you want us to work on your car/bike or you
-              want to buy PPF rolls and parts.
+              Choose whether you want us to service your car/bike or you want to buy PPF rolls and
+              fixing supplies.
             </p>
           </div>
 
@@ -46,25 +53,25 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
             <div
               className="card"
               style={{
-                padding: 26,
-                borderColor: 'rgba(56, 189, 248, 0.35)',
-                background: 'linear-gradient(145deg, rgba(14,165,233,0.12), rgba(13,19,30,0.95))',
+                padding: 24,
+                borderColor: 'rgba(2, 132, 199, 0.35)',
+                background: 'linear-gradient(145deg, #f0f9ff, #ffffff)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
                 <div className="trust-icon">
                   <CalendarCheck size={20} />
                 </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#38bdf8' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#0284c7', fontWeight: 700 }}>
                   OPTION 01 • VEHICLE SERVICE
                 </span>
               </div>
-              <h3 className="card-title" style={{ fontSize: '1.65rem', marginBottom: 8 }}>
+              <h3 className="card-title" style={{ fontSize: '1.55rem', marginBottom: 8 }}>
                 Book Car or Bike Service
               </h3>
-              <p className="card-desc" style={{ marginBottom: 18 }}>
-                Need PPF protection, bumper/panel dismantling, or fixing loose parts? Bring your
-                vehicle or book home pickup—and tell us if it is already opened or needs dismantling.
+              <p className="card-desc" style={{ marginBottom: 16 }}>
+                Need PPF scratch armor, bumper dismantling, or fixing loose trims? Bring your vehicle
+                or book doorstep pickup—and tell us if it is already opened or needs dismantling.
               </p>
               <button
                 type="button"
@@ -77,27 +84,21 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
               </button>
             </div>
 
-            <div
-              className="card"
-              style={{
-                padding: 26,
-                background: 'linear-gradient(145deg, rgba(30,41,59,0.5), rgba(13,19,30,0.95))',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+            <div className="card" style={{ padding: 24 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
                 <div className="trust-icon">
                   <ShoppingBag size={20} />
                 </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#38bdf8' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#0284c7', fontWeight: 700 }}>
                   OPTION 02 • BUY SUPPLIES
                 </span>
               </div>
-              <h3 className="card-title" style={{ fontSize: '1.65rem', marginBottom: 8 }}>
+              <h3 className="card-title" style={{ fontSize: '1.55rem', marginBottom: 8 }}>
                 Buy Car &amp; Bike PPF Stock
               </h3>
-              <p className="card-desc" style={{ marginBottom: 18 }}>
-                Looking to buy PPF rolls, bike tank kits, bumper clips, pry tools, or care sprays?
-                Add items to your cart, get an instant receipt, and confirm on WhatsApp.
+              <p className="card-desc" style={{ marginBottom: 16 }}>
+                Want to buy PPF rolls, bike tank kits, bumper clips, pry tools, or care sprays?
+                Identify what your vehicle needs below, add to cart, and get your receipt instantly.
               </p>
               <button
                 type="button"
@@ -113,11 +114,11 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         </div>
       </section>
 
-      {/* 2. How Torqx Works (3 Easy Steps) */}
+      {/* 2. Interactive Car vs Bike Stock Finder */}
       <section
         className="section"
         style={{
-          background: 'rgba(10, 14, 22, 0.78)',
+          background: '#ffffff',
           borderTop: '1px solid var(--border-subtle)',
           borderBottom: '1px solid var(--border-subtle)',
         }}
@@ -125,10 +126,112 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         <div className="container">
           <div className="section-header">
             <div>
+              <span className="eyebrow">FIND WHAT YOUR VEHICLE NEEDS</span>
+              <h2 className="section-title">Available Stock for Your Car or Bike</h2>
+              <p className="section-sub">
+                Select your vehicle type below to clearly see what products are in stock and what
+                each item is needed for.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => onNavigate('shop')}
+            >
+              <span>View Full Store ({STOCK_ITEMS.length})</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+
+          <div className="pill-group" style={{ marginBottom: 24 }}>
+            <button
+              type="button"
+              className={`pill-btn ${stockTab === 'Car (4-Wheeler)' ? 'active' : ''}`}
+              onClick={() => setStockTab('Car (4-Wheeler)')}
+            >
+              <Car size={15} style={{ display: 'inline', marginRight: 6 }} />
+              For Car / SUV (4-Wheeler)
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${stockTab === 'Bike (2-Wheeler)' ? 'active' : ''}`}
+              onClick={() => setStockTab('Bike (2-Wheeler)')}
+            >
+              <Bike size={15} style={{ display: 'inline', marginRight: 6 }} />
+              For Bike / Scooter (2-Wheeler)
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${stockTab === 'Tools & Care' ? 'active' : ''}`}
+              onClick={() => setStockTab('Tools & Care')}
+            >
+              <Package size={15} style={{ display: 'inline', marginRight: 6 }} />
+              Install Tools &amp; Care
+            </button>
+          </div>
+
+          <div className="grid-4">
+            {filteredHomeStock.map((item) => (
+              <article key={item.id} className="card">
+                <div className="card-media" style={{ height: 165 }}>
+                  <img src={item.image} alt={item.name} />
+                  <span className="card-tag">{item.category}</span>
+                </div>
+                <div className="card-body">
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontSize: '0.73rem',
+                      fontFamily: 'var(--font-mono)',
+                    }}
+                  >
+                    <span style={{ color: '#16a34a', fontWeight: 700 }}>
+                      ● {item.stockCount || item.stock}
+                    </span>
+                    <span style={{ color: 'var(--text-muted)' }}>{item.sku}</span>
+                  </div>
+
+                  <h3 className="card-title" style={{ fontSize: '1.18rem' }}>
+                    {item.name}
+                  </h3>
+
+                  <div className="needed-badge">{item.neededFor}</div>
+
+                  <p className="card-desc" style={{ fontSize: '0.84rem' }}>
+                    Pack: {item.unit}
+                  </p>
+
+                  <div className="price-row">
+                    <div>
+                      <span className="price-tag">{formatINR(item.price)}</span>
+                      <span className="price-strike">{formatINR(item.mrp)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => onAddToCart(item)}
+                    >
+                      <Plus size={14} />
+                      <span>Add</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. How Torqx Works (3 Easy Steps) */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div>
               <span className="eyebrow">HOW IT WORKS</span>
               <h2 className="section-title">Easy 3-Step Process</h2>
               <p className="section-sub">
-                No confusing steps. Here is exactly what happens from the moment you book.
+                Clear and transparent from booking to completion.
               </p>
             </div>
           </div>
@@ -137,51 +240,51 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
             {[
               {
                 step: 'STEP 01',
-                icon: <Truck size={20} color="#38bdf8" />,
+                icon: <Truck size={20} color="#0284c7" />,
                 title: 'Tell Us Your Exact Need',
-                desc: 'Choose Car or Bike, select whether you will bring it or want doorstep pickup, and mention if panels are already opened or need dismantling.',
+                desc: 'Pick Car or Bike, choose studio drop-off or home pickup, and tell us if panels are already opened or need dismantling.',
               },
               {
                 step: 'STEP 02',
-                icon: <Wrench size={20} color="#38bdf8" />,
+                icon: <Wrench size={20} color="#0284c7" />,
                 title: 'Precision PPF & Clean Refixing',
-                desc: 'Our technicians apply self-healing PPF in a dust-free bay, replace broken clips if needed, and fix every bumper and trim back tightly.',
+                desc: 'Our technicians install self-healing PPF in a dust-free bay, replace broken clips if needed, and fix everything back tightly.',
               },
               {
                 step: 'STEP 03',
-                icon: <MessageCircle size={20} color="#25d366" />,
-                title: 'Instant Receipt & WhatsApp Updates',
-                desc: `Every booking or stock order creates an official receipt immediately and sends your details straight to WhatsApp ${WHATSAPP_DISPLAY}.`,
+                icon: <MessageCircle size={20} color="#16a34a" />,
+                title: 'Official Receipt & WhatsApp Updates',
+                desc: `Every booking or product order creates a printable receipt immediately and sends details straight to WhatsApp ${WHATSAPP_DISPLAY}.`,
               },
             ].map((item) => (
               <div
                 key={item.step}
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: 24,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 10,
-                }}
+                className="card"
+                style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#38bdf8', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: '#0284c7', fontWeight: 700 }}>
                     {item.step}
                   </span>
                   {item.icon}
                 </div>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.38rem' }}>{item.title}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>{item.desc}</p>
+                <p style={{ fontSize: '0.91rem', color: 'var(--text-secondary)' }}>{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Popular Services */}
-      <section className="section">
+      {/* 4. Popular Services */}
+      <section
+        className="section"
+        style={{
+          background: '#ffffff',
+          borderTop: '1px solid var(--border-subtle)',
+          borderBottom: '1px solid var(--border-subtle)',
+        }}
+      >
         <div className="container">
           <div className="section-header">
             <div>
@@ -209,7 +312,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                   <span className="card-tag">{srv.tag}</span>
                 </div>
                 <div className="card-body">
-                  <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#38bdf8' }}>
+                  <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#0284c7', fontWeight: 600 }}>
                     {srv.category} • {srv.duration}
                   </div>
                   <h3 className="card-title">{srv.title}</h3>
@@ -218,9 +321,9 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                     {srv.highlights.map((h) => (
                       <li
                         key={h}
-                        style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: '#cbd5e1' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: '#334155' }}
                       >
-                        <CheckCircle2 size={14} color="#22c55e" style={{ flexShrink: 0 }} />
+                        <CheckCircle2 size={14} color="#16a34a" style={{ flexShrink: 0 }} />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -247,73 +350,6 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         </div>
       </section>
 
-      {/* 4. Popular PPF & Fixing Stock */}
-      <section
-        className="section"
-        style={{
-          background: 'rgba(10, 14, 22, 0.72)',
-          borderTop: '1px solid var(--border-subtle)',
-          borderBottom: '1px solid var(--border-subtle)',
-        }}
-      >
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">PPF &amp; PARTS STORE</span>
-              <h2 className="section-title">Order Car &amp; Bike Stock Online</h2>
-              <p className="section-sub">
-                Add items to your cart, checkout with your official receipt, and confirm directly on
-                WhatsApp.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => onNavigate('shop')}
-            >
-              <span>Shop All {STOCK_ITEMS.length} Items</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
-
-          <div className="grid-4">
-            {featuredStock.map((item) => (
-              <article key={item.id} className="card">
-                <div className="card-media" style={{ height: 170 }}>
-                  <img src={item.image} alt={item.name} />
-                  <span className="card-tag">{item.vehicleType}</span>
-                </div>
-                <div className="card-body">
-                  <div style={{ fontSize: '0.74rem', fontFamily: 'var(--font-mono)', color: '#22c55e' }}>
-                    {item.stock}
-                  </div>
-                  <h3 className="card-title" style={{ fontSize: '1.15rem' }}>
-                    {item.name}
-                  </h3>
-                  <p className="card-desc" style={{ fontSize: '0.84rem' }}>
-                    {item.unit}
-                  </p>
-                  <div className="price-row">
-                    <div>
-                      <span className="price-tag">{formatINR(item.price)}</span>
-                      <span className="price-strike">{formatINR(item.mrp)}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      onClick={() => onAddToCart(item)}
-                    >
-                      <Plus size={14} />
-                      <span>Add</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. Customer Reviews + Common Questions */}
       <section className="section">
         <div className="container">
@@ -329,45 +365,30 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
               className="btn btn-whatsapp"
             >
               <MessageCircle size={16} />
-              <span>Ask Us on WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
 
-          <div className="grid-3" style={{ marginBottom: 38 }}>
+          <div className="grid-3" style={{ marginBottom: 32 }}>
             {OUTLET_INFO.reviews.map((rev) => (
-              <div
-                key={rev.name}
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: 22,
-                }}
-              >
+              <div key={rev.name} className="card" style={{ padding: 22 }}>
                 <div style={{ display: 'flex', gap: 4, marginBottom: 10 }}>
                   {Array.from({ length: rev.rating }).map((_, idx) => (
-                    <Star key={idx} size={15} fill="#38bdf8" color="#38bdf8" />
+                    <Star key={idx} size={15} fill="#0284c7" color="#0284c7" />
                   ))}
                 </div>
-                <p style={{ fontSize: '0.92rem', color: '#e2e8f0', marginBottom: 14 }}>
+                <p style={{ fontSize: '0.92rem', color: 'var(--text-primary)', marginBottom: 14 }}>
                   &ldquo;{rev.quote}&rdquo;
                 </p>
                 <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{rev.name}</div>
-                <div style={{ fontSize: '0.78rem', color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontSize: '0.78rem', color: '#0284c7', fontFamily: 'var(--font-mono)' }}>
                   {rev.vehicle}
                 </div>
               </div>
             ))}
           </div>
 
-          <div
-            style={{
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 24,
-            }}
-          >
+          <div className="card" style={{ padding: 24 }}>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: 14 }}>
               Common Questions
             </h3>
@@ -380,7 +401,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                     style={{
                       border: '1px solid var(--border-subtle)',
                       borderRadius: 'var(--radius-sm)',
-                      background: 'rgba(255,255,255,0.02)',
+                      background: '#f8fafc',
                     }}
                   >
                     <button
@@ -398,6 +419,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                         textAlign: 'left',
                         fontWeight: 600,
                         fontSize: '0.95rem',
+                        color: 'var(--text-primary)',
                         cursor: 'pointer',
                       }}
                     >

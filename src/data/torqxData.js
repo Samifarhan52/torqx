@@ -138,6 +138,8 @@ export const SERVICES = [
 export const STOCK_ITEMS = [
   {
     id: 'stk-4w-gloss-roll',
+    neededFor: 'Needed for: Full Car Body Gloss Protection',
+    stockCount: '14 Rolls Ready',
     sku: 'TQX-4W-GLS60',
     vehicleType: 'Car (4-Wheeler)',
     category: 'PPF Films',
@@ -151,6 +153,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-4w-matte-roll',
+    neededFor: 'Needed for: Full Car Satin Matte Conversion',
+    stockCount: '8 Rolls Ready',
     sku: 'TQX-4W-MAT60',
     vehicleType: 'Car (4-Wheeler)',
     category: 'PPF Films',
@@ -164,6 +168,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-4w-front-kit',
+    neededFor: 'Needed for: Car Bonnet, Bumper & Mirrors',
+    stockCount: '26 Kits Ready',
     sku: 'TQX-4W-FRKT',
     vehicleType: 'Car (4-Wheeler)',
     category: 'PPF Films',
@@ -177,6 +183,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-2w-superbike-kit',
+    neededFor: 'Needed for: Bike Fuel Tank & Side Fairing',
+    stockCount: '32 Kits Ready',
     sku: 'TQX-2W-SBK01',
     vehicleType: 'Bike (2-Wheeler)',
     category: 'PPF Films',
@@ -190,6 +198,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-2w-scooter-kit',
+    neededFor: 'Needed for: Scooter Body & Speedo Screen',
+    stockCount: '45 Kits Ready',
     sku: 'TQX-2W-SCT02',
     vehicleType: 'Bike (2-Wheeler)',
     category: 'PPF Films',
@@ -203,6 +213,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-2w-tank-pads',
+    neededFor: 'Needed for: Bike Tank Scratch & Knee Grip',
+    stockCount: '60 Sets Ready',
     sku: 'TQX-2W-TKPAD',
     vehicleType: 'Bike (2-Wheeler)',
     category: 'PPF Films',
@@ -216,6 +228,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-dismantle-clips',
+    neededFor: 'Needed for: Car Bumper & Trim Refixing',
+    stockCount: '40 Boxes Ready',
     sku: 'TQX-FIX-CLP350',
     vehicleType: 'Car (4-Wheeler)',
     category: 'Dismantle & Fixing',
@@ -229,6 +243,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-dismantle-pry',
+    neededFor: 'Needed for: Safe Car Panel & Trim Opening',
+    stockCount: '22 Kits Ready',
     sku: 'TQX-FIX-PRY19',
     vehicleType: 'Car (4-Wheeler)',
     category: 'Dismantle & Fixing',
@@ -242,6 +258,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-fix-weld',
+    neededFor: 'Needed for: Fixing Cracked Bumper Brackets',
+    stockCount: '15 Kits Ready',
     sku: 'TQX-FIX-WLD01',
     vehicleType: 'Car (4-Wheeler)',
     category: 'Dismantle & Fixing',
@@ -255,6 +273,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-tool-squeegee',
+    neededFor: 'Needed for: Bubble-Free Car & Bike Film Install',
+    stockCount: '38 Sets Ready',
     sku: 'TQX-TL-SQG08',
     vehicleType: 'Tools & Care',
     category: 'Tools & Consumables',
@@ -268,6 +288,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-tool-heatgun',
+    neededFor: 'Needed for: Sealing Film Edges & Trims',
+    stockCount: '12 Units Ready',
     sku: 'TQX-TL-HTG2K',
     vehicleType: 'Tools & Care',
     category: 'Tools & Consumables',
@@ -281,6 +303,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-care-slipspray',
+    neededFor: 'Needed for: Smooth PPF Placement & Edge Lock',
+    stockCount: '50 Packs Ready',
     sku: 'TQX-CR-SLIP1L',
     vehicleType: 'Tools & Care',
     category: 'Tools & Consumables',
@@ -294,6 +318,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-care-ceramic-ppf',
+    neededFor: 'Needed for: Extra Shine & Easy Wash Sealant',
+    stockCount: '28 Kits Ready',
     sku: 'TQX-CR-PPF50',
     vehicleType: 'Tools & Care',
     category: 'Tools & Consumables',
@@ -307,6 +333,8 @@ export const STOCK_ITEMS = [
   },
   {
     id: 'stk-headlight-smoke',
+    neededFor: 'Needed for: Car & Bike Headlight Stone Shield',
+    stockCount: '34 Rolls Ready',
     sku: 'TQX-4W-HLSMK',
     vehicleType: 'Car (4-Wheeler)',
     category: 'PPF Films',

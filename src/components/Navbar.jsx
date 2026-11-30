@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { id: 'services', label: 'Services' },
   { id: 'shop', label: 'PPF Stock' },
   { id: 'book', label: 'Book Slot' },
-  { id: 'outlet', label: 'Locate Studio' },
+  { id: 'outlet', label: 'Studio Info' },
   { id: 'orders', label: 'Receipts' },
 ];
 
@@ -34,7 +34,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
           <div className="topbar-links">
             <span className="topbar-item">
               <MapPin size={13} color="#38bdf8" />
-              4W &amp; 2W PPF Studio • Doorstep Vehicle Pickup Available
+              Car &amp; Bike PPF Studio • Doorstep Vehicle Pickup Available
             </span>
             <span className="topbar-item">
               <Phone size={13} color="#38bdf8" />
@@ -47,7 +47,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               target="_blank"
               rel="noreferrer"
               className="topbar-item"
-              style={{ color: '#25d366', fontWeight: 600 }}
+              style={{ color: '#4ade80', fontWeight: 600 }}
             >
               <MessageCircle size={13} />
               WhatsApp Direct ({WHATSAPP_DISPLAY})
@@ -92,7 +92,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               onClick={onOpenCart}
               aria-label="Open Cart"
             >
-              <ShoppingCart size={16} color="#38bdf8" />
+              <ShoppingCart size={16} color="#0284c7" />
               <span>Cart</span>
               <span className="cart-badge">{cartCount}</span>
             </button>
@@ -124,7 +124,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
                 key={item.id}
                 type="button"
                 className={`nav-link ${currentPage === item.id ? 'active' : ''}`}
-                style={{ textAlign: 'left' }}
+                style={{ textAlign: 'left', padding: '10px 12px' }}
                 onClick={() => handleNav(item.id)}
               >
                 {item.label}
