@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'services', label: 'Services' },
   { id: 'shop', label: 'PPF Stock' },
-  { id: 'book', label: 'Book Slot' },
+  { id: 'book', label: 'Get A Quote' },
   { id: 'outlet', label: 'Studio Info' },
   { id: 'orders', label: 'Receipts' },
 ];
@@ -103,7 +103,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               onClick={() => handleNav('book')}
             >
               <CalendarCheck size={15} />
-              <span>Book Pickup</span>
+              <span>Get A Quote</span>
             </button>
 
             <button

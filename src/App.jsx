@@ -16,8 +16,28 @@ import OutletPage from './pages/OutletPage';
 const STORAGE_CART = 'torqx_cart_v1';
 const STORAGE_RECORDS = 'torqx_records_v1';
 
+const PAGE_PATHS = {
+  home: '/',
+  services: '/services',
+  shop: '/shop',
+  book: '/quote',
+  checkout: '/checkout',
+  receipt: '/receipt',
+  orders: '/receipts',
+  outlet: '/studio',
+};
+
+function getInitialPage() {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') {
+    return 'home';
+  }
+  const path = window.location.pathname.toLowerCase();
+  const match = Object.entries(PAGE_PATHS).find(([, p]) => p === path);
+  return match ? match[0] : 'home';
+}
+
 export default function App() {
-  const [page, setPage] = useState('home');
+  const [page, setPage] = useState(getInitialPage);
   const [cartOpen, setCartOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState(null);
   const [bookingPreset, setBookingPreset] = useState(null);
@@ -58,6 +78,13 @@ export default function App() {
     }
   }, [records]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.protocol === 'file:') return undefined;
+    const onPop = () => setPage(getInitialPage());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   const showToast = (message) => {
     setToast(message);
     setTimeout(() => setToast(''), 2600);
@@ -65,6 +92,12 @@ export default function App() {
 
   const navigate = (targetPage) => {
     setPage(targetPage);
+    if (typeof window !== 'undefined' && window.location.protocol !== 'file:') {
+      const targetPath = PAGE_PATHS[targetPage] || '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({}, '', targetPath);
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

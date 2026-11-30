@@ -10,7 +10,7 @@ export const HERO_FLIP_SLIDES = [
     titleAccent: 'Car & Bike',
     titleSuffix: 'From Scratches & Stone Chips.',
     desc: 'We apply invisible, self-healing Paint Protection Film (PPF) to cars, SUVs, bikes, and scooters—keeping your paint looking brand new.',
-    primaryCta: 'Book Vehicle Service',
+    primaryCta: 'Get A Quote',
     secondaryCta: 'Shop PPF & Parts',
   },
   {
@@ -19,7 +19,7 @@ export const HERO_FLIP_SLIDES = [
     titleAccent: '& Fix Everything',
     titleSuffix: 'Back Cleanly.',
     desc: 'Need bumpers, lights, or panels opened for a neat wrap—or bringing a vehicle that is already opened? Our technicians fix everything back tight.',
-    primaryCta: 'Book Dismantle & Fix',
+    primaryCta: 'Get A Quote',
     secondaryCta: 'See All Services',
   },
   {
@@ -28,7 +28,7 @@ export const HERO_FLIP_SLIDES = [
     titleAccent: 'Or Book Pickup',
     titleSuffix: 'From Home.',
     desc: 'Drive your car or bike to us, or schedule doorstep pickup. Tell us exactly what you need while booking—no phone guesswork.',
-    primaryCta: 'Book Pickup Slot',
+    primaryCta: 'Get A Quote',
     secondaryCta: 'How It Works',
   },
   {
