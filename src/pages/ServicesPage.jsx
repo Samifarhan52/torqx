@@ -1,0 +1,101 @@
+import React, { useState } from 'react';
+import { CheckCircle2, CalendarCheck, ArrowRight } from 'lucide-react';
+import { SERVICES } from '../data/torqxData';
+import { formatINR } from '../utils/whatsapp';
+
+const CATEGORIES = ['All', '4-Wheeler', '2-Wheeler', 'Dismantle & Fixing', 'Coatings & Care'];
+
+export default function ServicesPage({ onBookService, onNavigate }) {
+  const [activeCat, setActiveCat] = useState('All');
+
+  const filtered =
+    activeCat === 'All'
+      ? SERVICES
+      : SERVICES.filter((s) => s.category === activeCat);
+
+  return (
+    <section className="section">
+      <div className="container">
+        <div className="section-header">
+          <div>
+            <span className="eyebrow">4-WHEELER • 2-WHEELER • DISMANTLE &amp; FIXING</span>
+            <h1 className="section-title">Torqx Studio Services</h1>
+            <p className="section-sub">
+              Every service supports studio drop-off or doorstep pickup. When booking, tell us if
+              your vehicle is already opened/dismantled or needs full disassembly and refixing.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => onNavigate('book')}
+          >
+            <CalendarCheck size={16} />
+            <span>Custom Appointment Form</span>
+          </button>
+        </div>
+
+        <div className="filter-bar">
+          <div className="pill-group">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`pill-btn ${activeCat === cat ? 'active' : ''}`}
+                onClick={() => setActiveCat(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid-3">
+          {filtered.map((srv) => (
+            <article key={srv.id} className="card">
+              <div className="card-media">
+                <img src={srv.image} alt={srv.title} />
+                <span className="card-tag">{srv.tag}</span>
+              </div>
+              <div className="card-body">
+                <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)' }}>
+                  {srv.category} • Est. {srv.duration}
+                </div>
+                <h2 className="card-title">{srv.title}</h2>
+                <p className="card-desc">{srv.desc}</p>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
+                  {srv.highlights.map((h) => (
+                    <li
+                      key={h}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: '#cbd5e1' }}
+                    >
+                      <CheckCircle2 size={14} color="#22c55e" style={{ flexShrink: 0 }} />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="price-row" style={{ marginTop: 'auto', paddingTop: 14 }}>
+                  <div>
+                    <span style={{ fontSize: '0.73rem', color: 'var(--text-muted)', display: 'block' }}>
+                      Starting from
+                    </span>
+                    <span className="price-tag">{formatINR(srv.price)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => onBookService(srv)}
+                  >
+                    <span>Book This</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
