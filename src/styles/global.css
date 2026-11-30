@@ -907,61 +907,118 @@ img {
 .sketch-stage {
   position: relative;
   width: 100%;
-  max-width: 640px;
-  aspect-ratio: 16 / 10.5;
+  max-width: 650px;
+  aspect-ratio: 16 / 10.4;
   overflow: hidden;
 }
 
-.sketch-layer-light,
-.sketch-layer-full {
+.sketch-shading-underlay {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  opacity: 0;
+  filter: grayscale(1) contrast(1.06);
+  animation: sketchShadingFade 1.2s ease-out 2.8s forwards;
   user-select: none;
   pointer-events: none;
 }
 
-/* Pass 1: Faint pencil guide lines sweep left-to-right (0s -> 1.5s) */
-.sketch-layer-light {
-  filter: grayscale(1) contrast(1.65) brightness(1.32);
+@keyframes sketchShadingFade {
+  to {
+    opacity: 0.88;
+  }
+}
+
+.sketch-live-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sketch-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: liveStrokeDraw 0.75s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+}
+
+@keyframes liveStrokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Technician Working Motion (starts right as drawing completes at 3.1s) */
+.tech-work-motion {
   opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: sketchSweepOutline 1.55s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+  animation: techWorkAppear 0.5s ease 3.1s forwards;
 }
 
-/* Pass 2: Full crisp ink, cross-hatching & technician reveal (0.9s -> 3.0s) */
-.sketch-layer-full {
-  filter: grayscale(1) contrast(1.08);
+@keyframes techWorkAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+.squeegee-glide {
+  stroke-dasharray: 28 160;
+  animation: squeegeeSlide 1.7s ease-in-out 3.1s infinite alternate;
+}
+
+@keyframes squeegeeSlide {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: -75;
+  }
+}
+
+.spray-dot {
   opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: sketchSweepDetail 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+  animation: sprayPuff 1.6s ease-out 3.2s infinite;
 }
 
-@keyframes sketchSweepOutline {
-  0% {
-    opacity: 0.25;
-    clip-path: inset(0 100% 0 0);
-  }
-  100% {
-    opacity: 0.55;
-    clip-path: inset(0 0% 0 0);
-  }
+.spray-dot.s2 {
+  animation-delay: 3.45s;
 }
 
-@keyframes sketchSweepDetail {
+.spray-dot.s3 {
+  animation-delay: 3.7s;
+}
+
+@keyframes sprayPuff {
   0% {
-    opacity: 0.1;
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
   }
-  30% {
+  35% {
     opacity: 0.85;
   }
   100% {
-    opacity: 1;
-    clip-path: inset(0 0% 0 0);
+    opacity: 0;
+    transform: translate(-18px, -10px) scale(1.4);
+  }
+}
+
+.work-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: workPulse 1.8s ease-out 3.2s infinite;
+}
+
+@keyframes workPulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
   }
 }
 
@@ -1181,17 +1238,31 @@ img {
 .select-field,
 .textarea-field {
   width: 100%;
+  min-height: 44px;
   background: #ffffff;
   border: 1px solid #d4d4d8;
   border-radius: 4px;
-  padding: 11px 14px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  line-height: 1.35;
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.input-field::placeholder,
+.textarea-field::placeholder {
+  color: #9ca3af;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+.select-field {
+  cursor: pointer;
+}
+
 .search-input-wrap .input-field {
-  padding-left: 38px;
+  padding-left: 40px;
 }
 
 .input-field:focus,
@@ -1531,7 +1602,8 @@ img {
     border-right: none;
     border-bottom: none;
     min-height: 100%;
-    padding: 12px;
+    padding: 0;
+    overflow: hidden;
     pointer-events: none;
     justify-content: center;
   }
@@ -1540,11 +1612,18 @@ img {
     display: none;
   }
   .sketch-canvas-box {
-    opacity: 0.2;
+    opacity: 0.24;
     padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .sketch-stage {
-    max-width: 100%;
+    width: 165%;
+    max-width: none;
+    transform: translateX(-8%);
   }
   .quote-form-wrap {
     position: relative;

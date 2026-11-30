@@ -74,7 +74,7 @@ export default function ShopPage({ cart, onAddToCart, onOpenCart }) {
             <input
               type="text"
               className="input-field"
-              placeholder="Search car PPF, bike kit, bumper clips..."
+              placeholder="Search PPF, kits, clips..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />

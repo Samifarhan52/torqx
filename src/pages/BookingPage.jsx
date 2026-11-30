@@ -10,10 +10,10 @@ import {
 } from '../utils/whatsapp';
 
 const DISMANTLE_OPTIONS = [
-  'Needs Full Dismantling & Refixing',
-  'Already Opened / Dismantled',
-  'Partial Dismantle Needed',
-  'No Dismantling Required',
+  { value: 'Needs Full Dismantling & Refixing', label: 'NEEDS FULL DISMANTLE & FIX' },
+  { value: 'Already Opened / Dismantled', label: 'ALREADY OPENED / DISMANTLED' },
+  { value: 'Partial Dismantle Needed', label: 'PARTIAL DISMANTLE NEEDED' },
+  { value: 'No Dismantling Required', label: 'NO DISMANTLE NEEDED' },
 ];
 
 export default function BookingPage({ preselectedService, bookingPreset, onBookingCreated }) {
@@ -27,7 +27,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
     preselectedService?.title || SERVICES[0].title
   );
   const [dismantleStatus, setDismantleStatus] = useState(
-    bookingPreset?.dismantleStatus || DISMANTLE_OPTIONS[0]
+    bookingPreset?.dismantleStatus || DISMANTLE_OPTIONS[0].value
   );
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [timeSlot, setTimeSlot] = useState('10:00 AM – 12:00 PM');
@@ -226,8 +226,8 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                   onChange={(e) => setDismantleStatus(e.target.value)}
                 >
                   {DISMANTLE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt.toUpperCase()}
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
                     </option>
                   ))}
                 </select>
@@ -258,7 +258,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                   value={timeSlot}
                   onChange={(e) => setTimeSlot(e.target.value)}
                 >
-                  <option>08:30 AM – 10:00 AM (Early Pickup)</option>
+                  <option>08:30 AM – 10:00 AM</option>
                   <option>10:00 AM – 12:00 PM</option>
                   <option>12:00 PM – 03:00 PM</option>
                   <option>03:00 PM – 06:00 PM</option>
@@ -276,7 +276,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                   id="bk-addr"
                   type="text"
                   className="input-field"
-                  placeholder="HOUSE / FLAT NO, STREET, AREA, CITY"
+                  placeholder="FLAT / STREET / AREA / CITY"
                   value={pickupAddress}
                   onChange={(e) => setPickupAddress(e.target.value)}
                   required
@@ -292,7 +292,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                 id="bk-exact"
                 rows={3}
                 className="textarea-field"
-                placeholder="MODEL, WHAT YOU'RE LOOKING FOR, AND IF PANELS ARE ALREADY OPENED OR NEED DISMANTLING."
+                placeholder="MODEL, WHAT YOU NEED & IF PANELS ARE OPENED"
                 value={exactRequirements}
                 onChange={(e) => setExactRequirements(e.target.value)}
                 required
