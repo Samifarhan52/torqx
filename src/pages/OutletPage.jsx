@@ -48,17 +48,17 @@ export default function OutletPage({ onNavigate }) {
             </h2>
 
             <div style={{ display: 'flex', gap: 10 }}>
-              <MapPin size={19} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
+              <MapPin size={19} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>{OUTLET_INFO.address}</span>
             </div>
 
             <div style={{ display: 'flex', gap: 10 }}>
-              <Clock size={19} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
+              <Clock size={19} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>{OUTLET_INFO.hours}</span>
             </div>
 
             <div style={{ display: 'flex', gap: 10 }}>
-              <Phone size={19} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
+              <Phone size={19} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
                 Studio &amp; Pickup Hotline: <strong>{WHATSAPP_DISPLAY}</strong>
               </span>
@@ -116,7 +116,7 @@ export default function OutletPage({ onNavigate }) {
                   gap: 12,
                 }}
               >
-                <CheckCircle2 size={20} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
+                <CheckCircle2 size={20} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', marginBottom: 4 }}>
                     {bay.title}

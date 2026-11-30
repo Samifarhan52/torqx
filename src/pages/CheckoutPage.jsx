@@ -21,19 +21,19 @@ import {
 const FULFILLMENT_MODES = [
   {
     id: 'Express Doorstep Delivery',
-    icon: <Truck size={18} color="#38bdf8" />,
+    icon: <Truck size={18} color="#ef4444" />,
     fee: 250,
     sub: 'Same/Next-day dispatch across city & PAN-India courier.',
   },
   {
     id: 'Studio Counter Pickup (Free)',
-    icon: <Building2 size={18} color="#38bdf8" />,
+    icon: <Building2 size={18} color="#ef4444" />,
     fee: 0,
     sub: 'Collect packed stock directly from the Torqx Studio Counter.',
   },
   {
     id: 'Install at Torqx Studio Bay',
-    icon: <Wrench size={18} color="#38bdf8" />,
+    icon: <Wrench size={18} color="#ef4444" />,
     fee: 0,
     sub: 'Reserve stock + have our technicians install/fix on your vehicle.',
   },
@@ -65,7 +65,7 @@ export default function CheckoutPage({
     return (
       <section className="section">
         <div className="container" style={{ textAlign: 'center', maxWidth: 560 }}>
-          <ShoppingBag size={52} color="#38bdf8" style={{ margin: '0 auto 14px' }} />
+          <ShoppingBag size={52} color="#ef4444" style={{ margin: '0 auto 14px' }} />
           <h1 className="section-title" style={{ marginBottom: 10 }}>
             Your Cart is Empty
           </h1>

@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
+import ScrollShowcase from '../components/ScrollShowcase';
 import Reveal from '../components/Reveal';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
@@ -65,7 +66,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
       </div>
 
       {/* 1. Simple "What Can We Help You With?" Customer Guide */}
-      <section className="section" style={{ paddingBottom: 32 }}>
+      <section className="section">
         <div className="container">
           <Reveal>
             <div style={{ marginBottom: 24 }}>
@@ -84,8 +85,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                 style={{
                   height: '100%',
                   padding: 26,
-                  borderColor: 'rgba(2, 132, 199, 0.35)',
-                  background: 'linear-gradient(145deg, #f0f9ff, #ffffff)',
+                  borderColor: 'rgba(158, 27, 34, 0.28)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
@@ -129,7 +129,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                 </p>
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-wipe"
                   style={{ width: 'fit-content', marginTop: 'auto' }}
                   onClick={() => onNavigate('shop')}
                 >
@@ -142,73 +142,8 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
         </div>
       </section>
 
-      {/* 2. Precision, Applied — Craftsman Story & Dismantle Bay */}
-      <section
-        className="section"
-        style={{
-          background: '#ffffff',
-          borderTop: '1px solid var(--border-subtle)',
-          borderBottom: '1px solid var(--border-subtle)',
-        }}
-      >
-        <div className="container">
-          <div className="grid-2" style={{ alignItems: 'center', gap: 36 }}>
-            <Reveal>
-              <div className="about-media-frame">
-                <img
-                  src="./images/dismantle-bay.jpg"
-                  alt="Torqx technician carefully dismantling and aligning car panels"
-                />
-              </div>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <div>
-                <h2 className="section-title" style={{ marginBottom: 14 }}>
-                  Precision, Applied.
-                  <br />
-                  Not Just Installers.
-                </h2>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', marginBottom: 16 }}>
-                  Anyone can stick film onto a car. At Torqx, we pair dust-free PPF installation
-                  with a dedicated dismantle and refixing bay—so bumpers, lights, and trims are
-                  opened cleanly, wrapped around hidden edges, and fixed back with fresh clips and
-                  tight gaps.
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 22 }}>
-                  {[
-                    'Works for untouched vehicles AND vehicles arriving already opened',
-                    'Full stock of 4-wheeler & 2-wheeler PPF rolls, kits, clips, and tools',
-                    'Studio drop-off or insured doorstep pickup and delivery',
-                  ].map((pt) => (
-                    <div key={pt} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.92rem' }}>
-                      <ShieldCheck size={17} color="#0284c7" style={{ flexShrink: 0 }} />
-                      <span>{pt}</span>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => onNavigate('book')}
-                  >
-                    <span>Get A Quote</span>
-                    <ArrowRight size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => onNavigate('services')}
-                  >
-                    Explore Services
-                  </button>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* 2. Scroll-Driven Multi-Chapter Studio Showcase (Cars & Bikes + Dismantle + Stock) */}
+      <ScrollShowcase onNavigate={onNavigate} />
 
       {/* 3. Interactive Car vs Bike Stock Finder */}
       <section className="section">
@@ -224,7 +159,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
               </div>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-wipe"
                 onClick={() => onNavigate('shop')}
               >
                 <span>View Full Store ({STOCK_ITEMS.length})</span>
@@ -340,13 +275,13 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
             {[
               {
                 step: 'Step 1',
-                icon: <Truck size={20} color="#0284c7" />,
+                icon: <Truck size={20} color="#9e1b22" />,
                 title: 'Tell Us Your Exact Need',
                 desc: 'Pick Car or Bike, choose studio drop-off or home pickup, and tell us if panels are already opened or need dismantling.',
               },
               {
                 step: 'Step 2',
-                icon: <Wrench size={20} color="#0284c7" />,
+                icon: <Wrench size={20} color="#9e1b22" />,
                 title: 'Precision PPF & Clean Refixing',
                 desc: 'Our technicians install self-healing PPF in a dust-free bay, replace broken clips if needed, and fix everything back tightly.',
               },
@@ -363,7 +298,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                   style={{ height: '100%', padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: '#0284c7', fontWeight: 700 }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: '#9e1b22', fontWeight: 700 }}>
                       {item.step}
                     </span>
                     {item.icon}
@@ -390,7 +325,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
               </div>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-wipe"
                 onClick={() => onNavigate('services')}
               >
                 <span>See All {SERVICES.length} Services</span>
@@ -408,7 +343,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                     <span className="card-tag">{srv.tag}</span>
                   </div>
                   <div className="card-body">
-                    <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#0284c7', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#9e1b22', fontWeight: 700 }}>
                       {srv.category} • {srv.duration}
                     </div>
                     <h3 className="card-title">{srv.title}</h3>
@@ -417,7 +352,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                       {srv.highlights.map((h) => (
                         <li
                           key={h}
-                          style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: '#334155' }}
+                          style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: '#374151' }}
                         >
                           <CheckCircle2 size={14} color="#16a34a" style={{ flexShrink: 0 }} />
                           <span>{h}</span>
@@ -436,7 +371,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                         className="btn btn-primary btn-sm"
                         onClick={() => onBookService(srv)}
                       >
-                        Get A Quote
+                        <span>Get A Quote</span>
                       </button>
                     </div>
                   </div>
@@ -479,7 +414,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                 <div className="card" style={{ height: '100%', padding: 22 }}>
                   <div style={{ display: 'flex', gap: 4, marginBottom: 10 }}>
                     {Array.from({ length: rev.rating }).map((_, rIdx) => (
-                      <Star key={rIdx} size={15} fill="#0284c7" color="#0284c7" />
+                      <Star key={rIdx} size={15} fill="#9e1b22" color="#9e1b22" />
                     ))}
                   </div>
                   <p style={{ fontSize: '0.92rem', color: 'var(--text-primary)', marginBottom: 14 }}>
@@ -487,7 +422,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                   </p>
                   <div style={{ marginTop: 'auto' }}>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{rev.name}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#0284c7', fontFamily: 'var(--font-mono)' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#9e1b22', fontFamily: 'var(--font-mono)' }}>
                       {rev.vehicle}
                     </div>
                   </div>
@@ -510,7 +445,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                       style={{
                         border: '1px solid var(--border-subtle)',
                         borderRadius: 'var(--radius-sm)',
-                        background: '#f8fafc',
+                        background: '#faf9f6',
                       }}
                     >
                       <button
@@ -569,7 +504,7 @@ export default function HomePage({ onNavigate, onAddToCart, onBookService }) {
                 >
                   Ready When You Are.
                 </h2>
-                <p style={{ color: '#cbd5e1', maxWidth: 540, fontSize: '0.96rem' }}>
+                <p style={{ color: '#d1d5db', maxWidth: 540, fontSize: '0.96rem' }}>
                   Book a bay, schedule doorstep pickup, or tell us about your already-opened vehicle
                   for a transparent quote.
                 </p>

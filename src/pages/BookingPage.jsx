@@ -7,12 +7,11 @@ import {
   Wrench,
   CheckCircle2,
   AlertCircle,
-  ShieldCheck,
-  Clock,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import VehicleSketchCanvas from '../components/VehicleSketchCanvas';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { SERVICES, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/torqxData';
+import { SERVICES, WHATSAPP_DISPLAY } from '../data/torqxData';
 import {
   generateId,
   formatAppointmentWhatsAppMessage,
@@ -22,15 +21,15 @@ import {
 const DISMANTLE_STATES = [
   {
     value: 'Already Opened / Dismantled',
-    desc: 'Vehicle or panels are already opened—ready for PPF wrap & precision refixing.',
+    desc: 'Vehicle or panels are already opened—ready for PPF wrap & refixing.',
   },
   {
     value: 'Needs Full Dismantling & Refixing',
-    desc: 'Vehicle is intact—Torqx team will dismantle bumpers/trims/lights and refit cleanly.',
+    desc: 'Vehicle is intact—Torqx team will dismantle bumpers/trims and refit.',
   },
   {
     value: 'Partial Dismantle Needed',
-    desc: 'Only selected trims, handles, mirrors, or lights need dismantling.',
+    desc: 'Only selected trims, handles, mirrors, or lights need opening.',
   },
   {
     value: 'No Dismantling Required',
@@ -103,104 +102,152 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
   };
 
   return (
-    <section className="section">
+    <section className="section" style={{ paddingTop: 38 }}>
       <div className="container">
-        <div className="quote-layout">
-          {/* Left Sticky Consultation Sidebar */}
-          <Reveal>
-            <aside className="quote-sidebar">
-              <div className="card" style={{ padding: 26 }}>
-                <h1 className="section-title" style={{ marginBottom: 12 }}>
-                  Book A Bay, Or Ask Us Anything About Your Ride.
-                </h1>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', marginBottom: 18 }}>
-                  Tell us about your car or bike, whether you want doorstep pickup or studio drop-off,
-                  and whether your vehicle is already opened or needs dismantling &amp; fixing.
-                </p>
+        <Reveal>
+          <div className="quote-layout">
+            {/* Left Side: 3s Animated Car & Bike Pencil Sketch */}
+            <VehicleSketchCanvas preferredType={vehicleType} />
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
-                  {[
-                    {
-                      icon: <ShieldCheck size={18} color="#0284c7" />,
-                      text: 'Written quote confirmed after vehicle inspection—no surprise pricing.',
-                    },
-                    {
-                      icon: <Wrench size={18} color="#0284c7" />,
-                      text: 'Supports already-opened vehicles as well as full dismantle & refixing.',
-                    },
-                    {
-                      icon: <Clock size={18} color="#0284c7" />,
-                      text: `Instant receipt generated & sent to WhatsApp ${WHATSAPP_DISPLAY}.`,
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.text}
-                      style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: '0.88rem', color: 'var(--text-secondary)' }}
-                    >
-                      <span style={{ marginTop: 2, flexShrink: 0 }}>{item.icon}</span>
-                      <span>{item.text}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-whatsapp"
-                  style={{ width: '100%' }}
-                >
-                  <WhatsAppIcon size={18} />
-                  <span>Quick Chat on WhatsApp ({WHATSAPP_DISPLAY})</span>
-                </a>
-              </div>
-            </aside>
-          </Reveal>
-
-          {/* Right Quote & Booking Form */}
-          <Reveal delay={80}>
+            {/* Right Side: Clean Architectural Quote & Bay Form */}
             <form
               onSubmit={handleSubmit}
-              className="card"
-              style={{
-                padding: 28,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 24,
-              }}
+              className="quote-form-panel"
+              style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
             >
+              <div>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.72rem',
+                    letterSpacing: '0.14em',
+                    color: '#9e1b22',
+                    fontWeight: 700,
+                    marginBottom: 6,
+                  }}
+                >
+                  GET IN TOUCH • CAR &amp; BIKE BAY
+                </div>
+                <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)' }}>
+                  Book A Bay, Or Ask Us Anything About Your Ride.
+                </h1>
+              </div>
+
               {error && (
                 <div
                   style={{
                     background: '#fef2f2',
                     border: '1px solid #fca5a5',
                     color: '#991b1b',
-                    padding: '12px 16px',
-                    borderRadius: 'var(--radius-sm)',
+                    padding: '10px 14px',
+                    borderRadius: 4,
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 10,
+                    gap: 8,
+                    fontSize: '0.88rem',
                   }}
                 >
-                  <AlertCircle size={18} />
+                  <AlertCircle size={17} />
                   <span>{error}</span>
                 </div>
               )}
 
-              {/* Step 1: Handover Mode */}
+              <div className="form-grid">
+                <div>
+                  <label className="form-label" htmlFor="bk-name">
+                    Name *
+                  </label>
+                  <input
+                    id="bk-name"
+                    type="text"
+                    className="input-field"
+                    placeholder="Your name"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="form-label" htmlFor="bk-phone">
+                    Phone / WhatsApp *
+                  </label>
+                  <input
+                    id="bk-phone"
+                    type="tel"
+                    className="input-field"
+                    placeholder="+91"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Vehicle Category */}
               <div>
-                <label className="form-label">1. How will the vehicle reach Torqx?</label>
+                <label className="form-label">Vehicle Category *</label>
+                <div className="option-cards">
+                  {[
+                    { val: '4-Wheeler (Car / SUV)', icon: <Car size={18} color="#9e1b22" /> },
+                    { val: '2-Wheeler (Bike / Scooter)', icon: <Bike size={18} color="#9e1b22" /> },
+                  ].map((v) => (
+                    <button
+                      key={v.val}
+                      type="button"
+                      className={`option-card ${vehicleType === v.val ? 'selected' : ''}`}
+                      onClick={() => setVehicleType(v.val)}
+                    >
+                      {v.icon}
+                      <span style={{ fontWeight: 700, fontSize: '0.86rem' }}>{v.val}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <div>
+                  <label className="form-label" htmlFor="bk-model">
+                    Car / Bike Model *
+                  </label>
+                  <input
+                    id="bk-model"
+                    type="text"
+                    className="input-field"
+                    placeholder="e.g. Creta / Ducati / Activa"
+                    value={vehicleModel}
+                    onChange={(e) => setVehicleModel(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="form-label" htmlFor="bk-reg">
+                    Reg Number (Optional)
+                  </label>
+                  <input
+                    id="bk-reg"
+                    type="text"
+                    className="input-field"
+                    placeholder="e.g. KA-01-MX-4090"
+                    value={regNumber}
+                    onChange={(e) => setRegNumber(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              {/* Handover Mode */}
+              <div>
+                <label className="form-label">Bring Vehicle or Pickup? *</label>
                 <div className="option-cards">
                   {[
                     {
                       val: 'Doorstep Vehicle Pickup & Drop',
-                      icon: <Truck size={20} color="#0284c7" />,
-                      sub: 'We pick up your vehicle from home/office/workshop & deliver back safely.',
+                      icon: <Truck size={18} color="#9e1b22" />,
+                      sub: 'We pick up & drop back',
                     },
                     {
                       val: 'Customer Brings Vehicle to Studio',
-                      icon: <Building2 size={20} color="#0284c7" />,
-                      sub: 'Drive or bring your 4W/2W directly to our Torqx Studio (Bay pin shared on WhatsApp).',
+                      icon: <Building2 size={18} color="#9e1b22" />,
+                      sub: 'Drive directly to studio',
                     },
                   ].map((opt) => (
                     <button
@@ -211,10 +258,8 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                     >
                       {opt.icon}
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: '0.93rem', marginBottom: 3 }}>
-                          {opt.val}
-                        </div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{opt.val}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                           {opt.sub}
                         </div>
                       </div>
@@ -223,61 +268,10 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                 </div>
               </div>
 
-              {/* Step 2: Vehicle Category + Details */}
-              <div>
-                <label className="form-label">2. Vehicle Type &amp; Model Details</label>
-                <div className="option-cards" style={{ marginBottom: 14 }}>
-                  {[
-                    { val: '4-Wheeler (Car / SUV)', icon: <Car size={20} color="#0284c7" /> },
-                    { val: '2-Wheeler (Bike / Scooter)', icon: <Bike size={20} color="#0284c7" /> },
-                  ].map((v) => (
-                    <button
-                      key={v.val}
-                      type="button"
-                      className={`option-card ${vehicleType === v.val ? 'selected' : ''}`}
-                      onClick={() => setVehicleType(v.val)}
-                    >
-                      {v.icon}
-                      <span style={{ fontWeight: 700 }}>{v.val}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="form-grid">
-                  <div>
-                    <label className="form-label" htmlFor="bk-model">
-                      Vehicle Make, Model &amp; Year *
-                    </label>
-                    <input
-                      id="bk-model"
-                      type="text"
-                      className="input-field"
-                      placeholder="e.g. Mahindra XUV700 2024 / Kawasaki ZX-10R"
-                      value={vehicleModel}
-                      onChange={(e) => setVehicleModel(e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label" htmlFor="bk-reg">
-                      Registration Number (Optional)
-                    </label>
-                    <input
-                      id="bk-reg"
-                      type="text"
-                      className="input-field"
-                      placeholder="e.g. KA-01-MX-4090"
-                      value={regNumber}
-                      onChange={(e) => setRegNumber(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3: Dismantle Status */}
+              {/* Dismantle Status */}
               <div>
                 <label className="form-label">
-                  3. Vehicle Dismantle Status (Already Opened vs Needs Dismantling) *
+                  Vehicle Dismantle Status (Already Opened vs Needs Dismantle) *
                 </label>
                 <div className="option-cards">
                   {DISMANTLE_STATES.map((st) => (
@@ -287,12 +281,10 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                       className={`option-card ${dismantleStatus === st.value ? 'selected' : ''}`}
                       onClick={() => setDismantleStatus(st.value)}
                     >
-                      <Wrench size={18} color="#0284c7" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <Wrench size={16} color="#9e1b22" style={{ flexShrink: 0, marginTop: 2 }} />
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: 3 }}>
-                          {st.value}
-                        </div>
-                        <div style={{ fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.83rem' }}>{st.value}</div>
+                        <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)' }}>
                           {st.desc}
                         </div>
                       </div>
@@ -301,10 +293,10 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                 </div>
               </div>
 
-              {/* Step 4: Services Needed + Exact Requirements */}
+              {/* Services */}
               <div>
-                <label className="form-label">4. Select Services Needed</label>
-                <div className="pill-group" style={{ marginBottom: 14 }}>
+                <label className="form-label">Services Needed</label>
+                <div className="pill-group">
                   {SERVICES.map((srv) => {
                     const active = selectedServices.includes(srv.title);
                     return (
@@ -314,57 +306,15 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                         className={`pill-btn ${active ? 'active' : ''}`}
                         onClick={() => toggleService(srv.title)}
                       >
-                        {active && <CheckCircle2 size={13} style={{ display: 'inline', marginRight: 6 }} />}
+                        {active && <CheckCircle2 size={12} style={{ display: 'inline', marginRight: 5 }} />}
                         {srv.title}
                       </button>
                     );
                   })}
                 </div>
-
-                <label className="form-label" htmlFor="bk-exact">
-                  Specify Exactly What You Need &amp; Panel / Dismantle Notes *
-                </label>
-                <textarea
-                  id="bk-exact"
-                  rows={4}
-                  className="textarea-field"
-                  placeholder="Example: Front bumper and left headlamp are already opened; need gloss PPF on bonnet + bumper + fenders, replace broken bumper clips, and fix everything back tightly."
-                  value={exactRequirements}
-                  onChange={(e) => setExactRequirements(e.target.value)}
-                  required
-                />
               </div>
 
-              {/* Step 5: Customer & Schedule */}
               <div className="form-grid">
-                <div>
-                  <label className="form-label" htmlFor="bk-name">
-                    Full Name *
-                  </label>
-                  <input
-                    id="bk-name"
-                    type="text"
-                    className="input-field"
-                    placeholder="Your full name"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="form-label" htmlFor="bk-phone">
-                    Mobile / WhatsApp Number *
-                  </label>
-                  <input
-                    id="bk-phone"
-                    type="tel"
-                    className="input-field"
-                    placeholder="e.g. 9876543210"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    required
-                  />
-                </div>
                 <div>
                   <label className="form-label" htmlFor="bk-date">
                     Preferred Date *
@@ -380,7 +330,7 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                 </div>
                 <div>
                   <label className="form-label" htmlFor="bk-slot">
-                    Preferred Time Slot *
+                    Time Slot *
                   </label>
                   <select
                     id="bk-slot"
@@ -414,35 +364,45 @@ export default function BookingPage({ preselectedService, bookingPreset, onBooki
                 </div>
               )}
 
-              {/* Submit Bar */}
+              <div>
+                <label className="form-label" htmlFor="bk-exact">
+                  Exact Requirements &amp; Dismantle Notes *
+                </label>
+                <textarea
+                  id="bk-exact"
+                  rows={3}
+                  className="textarea-field"
+                  placeholder="Model, what you need done, and whether panels are already opened..."
+                  value={exactRequirements}
+                  onChange={(e) => setExactRequirements(e.target.value)}
+                  required
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }}>
+                <WhatsAppIcon size={18} />
+                <span>Send Enquiry &amp; Get Quote on WhatsApp</span>
+              </button>
+
               <div
                 style={{
                   display: 'flex',
-                  flexWrap: 'wrap',
                   justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: 16,
-                  paddingTop: 18,
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  paddingTop: 10,
                   borderTop: '1px solid var(--border-subtle)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  color: 'var(--text-muted)',
                 }}
               >
-                <div>
-                  <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-                    Pricing &amp; Quote
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--text-primary)' }}>
-                    Confirmed after inspection on WhatsApp
-                  </div>
-                </div>
-
-                <button type="submit" className="btn btn-whatsapp btn-lg">
-                  <WhatsAppIcon size={19} />
-                  <span>Get A Quote on WhatsApp</span>
-                </button>
+                <span>WHATSAPP: {WHATSAPP_DISPLAY}</span>
+                <span>HOURS: MON–SUN 9:30 AM – 8:30 PM</span>
               </div>
             </form>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

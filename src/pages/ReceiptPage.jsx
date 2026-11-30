@@ -271,8 +271,8 @@ export default function ReceiptPage({ record, onNavigate }) {
                   marginTop: 18,
                   padding: 14,
                   borderRadius: 8,
-                  background: '#f0f9ff',
-                  border: '1px solid #7dd3fc',
+                  background: '#fef2f2',
+                  border: '1px solid #fca5a5',
                   fontSize: '0.9rem',
                 }}
               >
@@ -323,7 +323,7 @@ export default function ReceiptPage({ record, onNavigate }) {
                 }}
               >
                 <span>Quote Status</span>
-                <span style={{ fontSize: '1rem', color: '#0284c7' }}>
+                <span style={{ fontSize: '1rem', color: '#9e1b22' }}>
                   Confirmed After Vehicle Inspection
                 </span>
               </div>

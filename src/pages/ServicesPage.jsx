@@ -59,7 +59,7 @@ export default function ServicesPage({ onBookService, onNavigate }) {
                   <span className="card-tag">{srv.tag}</span>
                 </div>
                 <div className="card-body">
-                  <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#0284c7', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#9e1b22', fontWeight: 600 }}>
                     {srv.category} • Est. {srv.duration}
                   </div>
                   <h2 className="card-title">{srv.title}</h2>

@@ -21,7 +21,7 @@ export default function CartDrawer({
       <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShoppingBag size={20} color="#38bdf8" />
+            <ShoppingBag size={20} color="#ef4444" />
             <div>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem' }}>
                 Torqx Stock Cart

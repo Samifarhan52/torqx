@@ -40,7 +40,7 @@ export default function OrdersPage({ records, onViewReceipt, onNavigate }) {
               border: '1px solid var(--border-subtle)',
             }}
           >
-            <Receipt size={46} color="#38bdf8" style={{ margin: '0 auto 12px' }} />
+            <Receipt size={46} color="#ef4444" style={{ margin: '0 auto 12px' }} />
             <h2 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>
               No Receipts Yet
             </h2>
@@ -74,7 +74,7 @@ export default function OrdersPage({ records, onViewReceipt, onNavigate }) {
                   style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, color: '#0284c7', textTransform: 'uppercase' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, color: '#9e1b22', textTransform: 'uppercase' }}>
                       {isOrder ? <ShoppingBag size={13} /> : <CalendarCheck size={13} />}
                       {isOrder ? 'Stock Order' : 'Appointment'}
                     </span>

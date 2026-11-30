@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Phone,
   ShoppingCart,
@@ -21,6 +21,14 @@ const NAV_ITEMS = [
 
 export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNav = (id) => {
     onNavigate(id);
@@ -28,16 +36,16 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
   };
 
   return (
-    <>
-      <div className="topbar no-print">
+    <div className={`site-header-fixed ${scrolled ? 'is-scrolled' : ''} no-print`}>
+      <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-links">
             <span className="topbar-item">
-              <MapPin size={13} color="#38bdf8" />
+              <MapPin size={13} color="#ef4444" />
               Car &amp; Bike PPF Studio • Doorstep Vehicle Pickup Available
             </span>
             <span className="topbar-item">
-              <Phone size={13} color="#38bdf8" />
+              <Phone size={13} color="#ef4444" />
               Studio &amp; Order Desk: <strong>{WHATSAPP_DISPLAY}</strong>
             </span>
           </div>
@@ -49,14 +57,14 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               className="topbar-item"
               style={{ color: '#4ade80', fontWeight: 600 }}
             >
-              <WhatsAppIcon size={14} />
+              <WhatsAppIcon size={13} />
               WhatsApp Direct ({WHATSAPP_DISPLAY})
             </a>
           </div>
         </div>
       </div>
 
-      <header className="navbar no-print">
+      <header className="navbar">
         <div className="container navbar-inner">
           <div
             className="brand-logo"
@@ -92,7 +100,7 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
               onClick={onOpenCart}
               aria-label="Open Cart"
             >
-              <ShoppingCart size={16} color="#0284c7" />
+              <ShoppingCart size={16} color="#9e1b22" />
               <span>Cart</span>
               <span className="cart-badge">{cartCount}</span>
             </button>
@@ -133,6 +141,6 @@ export default function Navbar({ currentPage, onNavigate, cartCount, onOpenCart 
           </div>
         )}
       </header>
-    </>
+    </div>
   );
 }

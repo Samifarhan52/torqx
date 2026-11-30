@@ -13,7 +13,7 @@ export default function Footer({ onNavigate }) {
               <div className="brand-mark">TX</div>
               <div className="brand-text-wrap">
                 <span className="brand-name" style={{ color: '#ffffff' }}>TORQX</span>
-                <span className="brand-tag" style={{ color: '#38bdf8' }}>PPF • Dismantle • Stock</span>
+                <span className="brand-tag" style={{ color: '#ef4444' }}>PPF • Dismantle • Stock</span>
               </div>
             </div>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: 320 }}>
@@ -66,15 +66,15 @@ export default function Footer({ onNavigate }) {
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, color: '#cbd5e1', fontSize: '0.88rem' }}>
               <div style={{ display: 'flex', gap: 8 }}>
-                <MapPin size={16} color="#38bdf8" style={{ flexShrink: 0, marginTop: 2 }} />
+                <MapPin size={16} color="#ef4444" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{STUDIO_ADDRESS}</span>
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <Phone size={15} color="#38bdf8" />
+                <Phone size={15} color="#ef4444" />
                 <span>{WHATSAPP_DISPLAY}</span>
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <Clock size={15} color="#38bdf8" />
+                <Clock size={15} color="#ef4444" />
                 <span>9:30 AM – 8:30 PM (Daily)</span>
               </div>
               <a

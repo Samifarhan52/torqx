@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import PageTransition from './components/PageTransition';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import ShopPage from './pages/ShopPage';
@@ -38,6 +39,7 @@ function getInitialPage() {
 
 export default function App() {
   const [page, setPage] = useState(getInitialPage);
+  const [transitioning, setTransitioning] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState(null);
   const [bookingPreset, setBookingPreset] = useState(null);
@@ -91,14 +93,23 @@ export default function App() {
   };
 
   const navigate = (targetPage) => {
-    setPage(targetPage);
-    if (typeof window !== 'undefined' && window.location.protocol !== 'file:') {
-      const targetPath = PAGE_PATHS[targetPage] || '/';
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState({}, '', targetPath);
-      }
+    if (targetPage === page) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    setTransitioning(true);
+    setTimeout(() => {
+      setPage(targetPage);
+      if (typeof window !== 'undefined' && window.location.protocol !== 'file:') {
+        const targetPath = PAGE_PATHS[targetPage] || '/';
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({}, '', targetPath);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      setTimeout(() => setTransitioning(false), 240);
+    }, 260);
   };
 
   const handleAddToCart = (product) => {
@@ -160,6 +171,8 @@ export default function App() {
 
   return (
     <div>
+      <PageTransition active={transitioning} />
+
       <Navbar
         currentPage={page}
         onNavigate={navigate}
